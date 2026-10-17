@@ -1,0 +1,48 @@
+.shade-finder {
+  display: grid;
+  grid-template-columns: minmax(300px, 2fr) minmax(0, 3fr);
+  gap: clamp(48px, 7vw, 118px);
+  min-height: 680px;
+  padding: clamp(76px, 9vw, 138px) max(24px, calc((100vw - 1280px) / 2));
+  background: #f4f6f7;
+  color: #2f3338;
+}
+
+.shade-finder__intro, .shade-finder__panel { align-self: center; }
+.shade-finder__eyebrow { margin: 0 0 19px; color: #657c91; font-size: .68rem; font-weight: 600; letter-spacing: .16em; }
+.shade-finder h2 { max-width: 520px; margin: 0; font-size: clamp(2.45rem, 3.7vw, 4rem); font-weight: 500; letter-spacing: -.065em; line-height: .97; }
+.shade-finder__description { max-width: 450px; margin: 25px 0 0; color: #6f7478; font-size: clamp(.98rem, 1.1vw, 1.08rem); line-height: 1.65; }
+
+.shade-finder__progress { display: flex; gap: clamp(16px, 2vw, 30px); margin: clamp(44px, 6vw, 72px) 0 0; padding: 18px 0 0; border-top: 1px solid rgba(47,51,56,.14); list-style: none; }
+.shade-finder__progress li { display: flex; align-items: center; gap: 7px; color: #999ea2; font-size: .62rem; font-weight: 650; letter-spacing: .12em; white-space: nowrap; }
+.shade-finder__progress li span { display: inline-flex; align-items: center; color: inherit; }
+.shade-finder__progress li.is-active, .shade-finder__progress li.is-complete { color: #657c91; }
+
+.shade-finder__panel { display: flex; align-items: center; min-height: 480px; padding: clamp(40px, 5vw, 72px); border: 1px solid rgba(101,124,145,.2); border-radius: 24px; background: rgba(255,255,255,.68); box-shadow: 0 24px 70px rgba(47,51,56,.06); }
+.shade-finder__question, .shade-finder__result { width: 100%; animation: shade-finder-enter 300ms ease both; }
+.shade-finder__question > p, .shade-finder__result > p:first-child { margin: 0 0 18px; color: #657c91; font-size: .65rem; font-weight: 650; letter-spacing: .14em; }
+.shade-finder__question h3, .shade-finder__result h3 { max-width: 650px; margin: 0; font-size: clamp(1.75rem, 2.7vw, 2.7rem); font-weight: 500; letter-spacing: -.04em; line-height: 1.12; }
+.shade-finder__options { display: grid; gap: 12px; margin-top: 34px; }
+.shade-finder__options button { display: flex; align-items: center; justify-content: space-between; width: 100%; min-height: 68px; padding: 18px 22px; border: 1px solid rgba(101,124,145,.28); border-radius: 14px; background: rgba(255,255,255,.34); color: #2f3338; font: inherit; font-size: .96rem; text-align: left; cursor: pointer; transition: border-color 280ms ease, background-color 280ms ease, color 280ms ease, transform 280ms ease; }
+.shade-finder__options button:hover, .shade-finder__options button:focus-visible, .shade-finder__options button[aria-pressed='true'] { border-color: #657c91; background: #657c91; color: #fff; outline: none; transform: translateY(-1px); }
+.shade-finder__options button svg { flex: 0 0 auto; margin-left: 16px; opacity: .65; }
+
+.shade-finder__back, .shade-finder__reset { margin-top: 22px; padding: 6px 0; border: 0; border-bottom: 1px solid rgba(101,124,145,.38); background: transparent; color: #6f7478; font-size: .62rem; font-weight: 650; letter-spacing: .13em; cursor: pointer; }
+.shade-finder__result-rule { width: 52px; height: 1px; margin: 27px 0; background: #657c91; }
+.shade-finder__result-description { max-width: 550px; margin: 0; color: #6f7478; font-size: clamp(1rem, 1.25vw, 1.12rem); line-height: 1.65; }
+.shade-finder__cta { display: inline-flex; align-items: center; gap: 10px; min-height: 48px; margin-top: 34px; padding: 0 22px; border-radius: 999px; background: #657c91; box-shadow: 0 7px 16px rgba(72,92,108,.16); color: #fff; font-size: .68rem; font-weight: 600; letter-spacing: .1em; text-decoration: none; transition: background-color 300ms ease, box-shadow 300ms ease, transform 300ms ease; }
+.shade-finder__cta:hover { background: #566d82; box-shadow: 0 10px 22px rgba(72,92,108,.22); transform: translateY(-2px); }
+.shade-finder__reset { display: block; }
+
+@keyframes shade-finder-enter { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+@media (min-width: 781px) and (max-width: 1100px) { .shade-finder { gap: 36px; padding-right: 34px; padding-left: 34px; } }
+@media (max-width: 780px) {
+  .shade-finder { grid-template-columns: minmax(0, 1fr); gap: 46px; min-height: 0; padding: 68px 24px; }
+  .shade-finder h2 { font-size: clamp(2.45rem, 10.7vw, 3.25rem); }
+  .shade-finder__description { margin-top: 22px; font-size: .98rem; }
+  .shade-finder__progress { justify-content: space-between; gap: 8px; margin-top: 40px; }
+  .shade-finder__progress li { gap: 5px; font-size: .58rem; }
+  .shade-finder__panel { min-height: 480px; padding: 32px 22px; border-radius: 18px; }
+  .shade-finder__options button { min-height: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { .shade-finder__question, .shade-finder__result { animation: none; } .shade-finder__cta, .shade-finder__options button { transition: none; } }
