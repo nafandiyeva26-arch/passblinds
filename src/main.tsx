@@ -23,6 +23,7 @@ import { SiteHeader, HeaderLogo } from './SiteHeader';
 import { CatalogFlipbook, type CatalogFlipbookHandle } from './CatalogFlipbook';
 import { categories, type Product } from './products';
 import { ThemePull } from './ThemePull';
+import { TreatmentSelect } from './TreatmentSelect';
 import { MotorizationSection } from './MotorizationSection';
 import { useFullscreen } from './useFullscreen';
 import { useInitialHashScroll } from './useInitialHashScroll';
@@ -274,34 +275,31 @@ function QuoteRequestSection({ selectedTreatment }: { selectedTreatment: { title
           <input className="quote-request__honeypot" name="website" type="text" tabIndex={-1} autoComplete="off" aria-hidden="true" />
           <div className="quote-request__fields">
             <label>
-              <span>FULL NAME <i aria-hidden="true">*</i></span>
+              <span>Full name <i aria-hidden="true">*</i></span>
               <input name="fullName" type="text" autoComplete="name" value={values.fullName} onChange={(event) => updateField('fullName', event.target.value)} aria-invalid={Boolean(fieldError('fullName'))} aria-describedby={fieldError('fullName') ? 'quote-full-name-error' : undefined} required />
               {fieldError('fullName') && <small id="quote-full-name-error" className="quote-request__error" role="alert">{fieldError('fullName')}</small>}
             </label>
             <label>
-              <span>PHONE NUMBER <i aria-hidden="true">*</i></span>
+              <span>Phone number <i aria-hidden="true">*</i></span>
               <input name="phone" type="tel" autoComplete="tel" inputMode="tel" value={values.phone} onChange={(event) => updateField('phone', event.target.value)} aria-invalid={Boolean(fieldError('phone'))} aria-describedby={fieldError('phone') ? 'quote-phone-error' : undefined} required />
               {fieldError('phone') && <small id="quote-phone-error" className="quote-request__error" role="alert">{fieldError('phone')}</small>}
             </label>
             <label>
-              <span>EMAIL ADDRESS <i aria-hidden="true">*</i></span>
+              <span>Email address <i aria-hidden="true">*</i></span>
               <input name="email" type="email" autoComplete="email" value={values.email} onChange={(event) => updateField('email', event.target.value)} aria-invalid={Boolean(fieldError('email'))} aria-describedby={fieldError('email') ? 'quote-email-error' : undefined} required />
               {fieldError('email') && <small id="quote-email-error" className="quote-request__error" role="alert">{fieldError('email')}</small>}
             </label>
             <label>
-              <span>ZIP CODE <i aria-hidden="true">*</i></span>
+              <span>ZIP code <i aria-hidden="true">*</i></span>
               <input name="zip" type="text" autoComplete="postal-code" inputMode="numeric" maxLength={10} value={values.zip} onChange={(event) => updateField('zip', event.target.value)} aria-invalid={Boolean(fieldError('zip'))} aria-describedby={fieldError('zip') ? 'quote-zip-error' : undefined} required />
               {fieldError('zip') && <small id="quote-zip-error" className="quote-request__error" role="alert">{fieldError('zip')}</small>}
             </label>
+            <div className="quote-request__select-field quote-request__field--wide">
+              <span id="quote-treatment-label">Window treatment type <em>(optional)</em></span>
+              <TreatmentSelect value={values.treatment} options={categories.map((category) => category.title)} onChange={(value) => updateField('treatment', value)} />
+            </div>
             <label className="quote-request__field--wide">
-              <span>WINDOW TREATMENT TYPE <em>(OPTIONAL)</em></span>
-              <select name="treatment" value={values.treatment} onChange={(event) => updateField('treatment', event.target.value)}>
-                <option value="">Select a treatment</option>
-                {categories.map((category) => <option key={category.title} value={category.title}>{category.title}</option>)}
-              </select>
-            </label>
-            <label className="quote-request__field--wide">
-              <span>ADDITIONAL DETAILS <em>(OPTIONAL)</em></span>
+              <span>Additional details <em>(optional)</em></span>
               <textarea name="details" rows={4} value={values.details} onChange={(event) => updateField('details', event.target.value)} placeholder="Tell us about your rooms, light, or privacy goals." />
             </label>
           </div>
