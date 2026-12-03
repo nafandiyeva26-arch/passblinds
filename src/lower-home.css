@@ -280,14 +280,14 @@
 .quote-request__fields :is(label,.quote-request__select-field)>span { color:#545e65; font-size:.875rem; font-weight:600; letter-spacing:.01em; transition:color 280ms cubic-bezier(.22,1,.36,1); }
 .quote-request__fields :is(label,.quote-request__select-field)>span i { color:#657c91; font-style:normal; }
 .quote-request__fields :is(label,.quote-request__select-field)>span em { color:rgba(111,116,120,.72); font-size:.75rem; font-style:normal; font-weight:400; letter-spacing:0; }
-.quote-request__fields input,.quote-request__fields select,.quote-request__fields textarea { width:100%; border:0; border-bottom:1px solid rgba(48,47,44,.2); border-radius:0; outline:0; background:transparent; color:var(--lower-ink); font:500 .95rem/1.45 'Manrope',Arial,sans-serif; transition:border-color 280ms cubic-bezier(.22,1,.36,1),box-shadow 280ms cubic-bezier(.22,1,.36,1); }
-.quote-request__fields input,.quote-request__fields select { min-height:42px; padding:7px 0; }
+.quote-request__fields input,.quote-request__fields textarea { width:100%; border:0; border-bottom:1px solid rgba(48,47,44,.2); border-radius:0; outline:0; background:transparent; color:var(--lower-ink); font:500 .95rem/1.45 'Manrope',Arial,sans-serif; transition:border-color 280ms cubic-bezier(.22,1,.36,1),box-shadow 280ms cubic-bezier(.22,1,.36,1); }
+.quote-request__fields input { min-height:42px; padding:7px 0; }
 .quote-request__fields textarea { min-height:102px; padding:9px 0; resize:vertical; }
 .quote-request__fields input::placeholder,.quote-request__fields textarea::placeholder { color:rgba(111,116,120,.62); }
-.quote-request__fields input:focus,.quote-request__fields select:focus,.quote-request__fields textarea:focus { border-color:#657c91; box-shadow:0 2px 0 rgba(101,124,145,.2); }
+.quote-request__fields input:focus,.quote-request__fields textarea:focus { border-color:#657c91; box-shadow:0 2px 0 rgba(101,124,145,.2); }
 .quote-request__fields :is(label,.quote-request__select-field):focus-within>span { color:#657c91; }
-.quote-request__fields input:focus-visible,.quote-request__fields select:focus-visible,.quote-request__fields textarea:focus-visible { box-shadow:0 2px 0 rgba(101,124,145,.24),0 0 0 3px rgba(101,124,145,.12); }
-.quote-request__fields input[aria-invalid='true'],.quote-request__fields select[aria-invalid='true'],.quote-request__fields textarea[aria-invalid='true'] { border-color:#9d625a; }
+.quote-request__fields input:focus-visible,.quote-request__fields textarea:focus-visible { box-shadow:0 2px 0 rgba(101,124,145,.24),0 0 0 3px rgba(101,124,145,.12); }
+.quote-request__fields input[aria-invalid='true'],.quote-request__fields textarea[aria-invalid='true'] { border-color:#9d625a; }
 .quote-request__error { margin-top:-3px; color:#9d625a; font-size:.7rem; line-height:1.35; }
 .quote-request__status { margin:22px 0 0; color:#657c91; font-size:.76rem; line-height:1.5; }
 .quote-request__status--error { color:#9d625a; }
@@ -315,7 +315,7 @@
   .quote-request__form { padding:clamp(20px,2.5vw,32px); }
   .quote-request__fields { gap:16px 18px; }
   .quote-request__fields :is(label,.quote-request__select-field) { gap:7px; }
-  .quote-request__fields input,.quote-request__fields select { min-height:38px; padding:5px 0; }
+  .quote-request__fields input { min-height:38px; padding:5px 0; }
 }
 
 @keyframes quote-section-enter {
@@ -425,7 +425,7 @@
   .quote-request__success { padding:18px 0 0; border:0; background:transparent; }
   .quote-request__fields { grid-template-columns:1fr; gap:17px; }
   .quote-request__fields :is(label,.quote-request__select-field) { gap:7px; }
-  .quote-request__fields input,.quote-request__fields select { min-height:44px; padding:7px 0; }
+  .quote-request__fields input { min-height:44px; padding:7px 0; }
   .quote-request__fields .quote-request__field--wide { grid-column:auto; }
   .quote-request__submit { width:100%; min-height:50px; }
   .lower-footer { padding-top:66px; }

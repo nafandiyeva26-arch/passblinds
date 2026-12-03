@@ -81,7 +81,7 @@ html[data-theme='night'] .benefit-cover::before { background:linear-gradient(180
 html[data-theme='night'] .quote-request { background:#161e26; }
 html[data-theme='night'] .quote-request__form,html[data-theme='night'] .quote-request__success { background:#202a33; border-color:#3a4651; }
 html[data-theme='night'] .quote-request__fields label>span,html[data-theme='night'] .quote-request__fields label>span em,html[data-theme='night'] .quote-request__required,html[data-theme='night'] .quote-request__privacy-note { color:#b9c3cf; }
-html[data-theme='night'] .quote-request__fields input,html[data-theme='night'] .quote-request__fields select,html[data-theme='night'] .quote-request__fields textarea { border-color:#6a7783; }
+html[data-theme='night'] .quote-request__fields input,html[data-theme='night'] .quote-request__fields textarea { border-color:#6a7783; }
 html[data-theme='night'] .quote-request__error,html[data-theme='night'] .quote-request__status--error { color:#ffb5a8; }
 html[data-theme='night'] .quote-request__fields input[aria-invalid='true'] { border-color:#ffb5a8; }
 html[data-theme='night'] .product-details__catalog-links a { color:#b5cce0; }
