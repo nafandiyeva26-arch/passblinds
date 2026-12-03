@@ -3,7 +3,7 @@ import nightRoom from './assets/hero-night-closed.png';
 import { heroFrame, shadePanels, type HeroFrameBounds } from './heroScene';
 import { lightFadeMs, lightDimMs, shadeStaggerMs, shadeTravelMs } from './theme';
 
-export function HeroRoom({ progress, lightsOn, isPulling, isOpening, isNight, onFrameChange }: { progress: number; lightsOn: boolean; isPulling: boolean; isOpening: boolean; isNight: boolean; onFrameChange: (frame: HeroFrameBounds, viewportWidth: number) => void }) {
+export function HeroRoom({ progress, lightsOn, isOpening, isNight, onFrameChange }: { progress: number; lightsOn: boolean; isOpening: boolean; isNight: boolean; onFrameChange: (frame: HeroFrameBounds, viewportWidth: number) => void }) {
   const sceneRef = useRef<HTMLDivElement>(null);
   const [frame, setFrame] = useState<CSSProperties>({ opacity: 0 });
 
@@ -26,7 +26,7 @@ export function HeroRoom({ progress, lightsOn, isPulling, isOpening, isNight, on
 
   const timing = { '--shade-travel': `${shadeTravelMs}ms`, '--light-fade': `${lightsOn ? lightFadeMs : lightDimMs}ms` } as CSSProperties;
   return (
-    <div ref={sceneRef} className={`hero-room${lightsOn ? ' lights-on' : ''}${isPulling ? ' is-pulling' : ''}${isOpening ? ' is-opening' : ''}${isNight ? ' is-night' : ''}`} style={timing} aria-hidden="true">
+    <div ref={sceneRef} className={`hero-room${lightsOn ? ' lights-on' : ''}${isOpening ? ' is-opening' : ''}${isNight ? ' is-night' : ''}`} style={timing} aria-hidden="true">
       <div className="hero-room__frame" style={frame}>
         <img className="hero-room__ambience" src={nightRoom} alt="" decoding="async" />
         {shadePanels(progress).map((panel, index) => <div className="hero-room__panel" key={index} style={{ '--panel-delay': `${index * shadeStaggerMs}ms`, '--panel-opacity': progress > 0 ? 1 : 0 } as CSSProperties}>

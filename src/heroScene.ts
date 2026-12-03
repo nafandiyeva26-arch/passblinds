@@ -26,12 +26,14 @@ export function heroFrame(width: number, height: number, horizontalPosition: num
 export type HeroFrameBounds = ReturnType<typeof heroFrame>;
 
 export function mascotPlacement(frame: HeroFrameBounds, viewportWidth: number) {
-  const width = viewportWidth <= 780 ? 100 : Math.min(155, Math.max(120, frame.width * 0.082));
+  const remoteMascotScale = 1.2; // Compensate for the replacement PNG's wider transparent margins.
+  const baseWidth = viewportWidth <= 780 ? 100 : Math.min(155, Math.max(120, frame.width * 0.082));
+  const width = baseWidth * remoteMascotScale;
   const center = frame.left + frame.width * 0.61;
   const tabletop = frame.top + frame.height * 0.87;
   return {
     width,
     left: Math.max(16, Math.min(viewportWidth - width - 16, center - width / 2)),
-    top: tabletop - width * 1152 / 1363,
+    top: tabletop - width * 1086 / 1448,
   };
 }
