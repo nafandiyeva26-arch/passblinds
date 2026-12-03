@@ -21,6 +21,10 @@ const RECIPIENT = 'info@passblinds.com';
 const ALLOWED_TREATMENTS = new Set([
   'Roller Shades',
   'Zebra Shades',
+  'Lohas Shades',
+  'Triple Shades',
+  'Honeycomb Shades',
+  'Wood Blinds',
   'Roman Shades',
   'Motorized Shades',
   'Blackout Shades',

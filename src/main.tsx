@@ -1,14 +1,12 @@
-import { StrictMode, useCallback, useEffect, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type TouchEvent as ReactTouchEvent } from 'react';
+import { StrictMode, useCallback, useEffect, useLayoutEffect, useRef, useState, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent as ReactPointerEvent, type TouchEvent as ReactTouchEvent } from 'react';
 import { createRoot } from 'react-dom/client';
-import { ArrowUpRight, Menu, MoveRight, Palette, Ruler, ShieldCheck, Wrench, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Download, Expand, Maximize2, Minus, MoveRight, Palette, Plus, Ruler, ShieldCheck, Shrink, Wrench } from 'lucide-react';
 import type { PDFDocumentProxy } from 'pdfjs-dist';
 import pdfWorker from 'pdfjs-dist/build/pdf.worker.min.mjs?url';
 import rollerImage from './product-roller-shades.png';
-import zebraImage from './product-zebra-shades.png';
 import motorizedImage from './product-motorized-shades.png';
 import romanImage from './category-roman-shades.png';
 import blackoutImage from './category-blackout-shades.png';
-import solarImage from './category-solar-shades.png';
 import catalogImage from './catalog-lookbook.png';
 import finalCtaImage from './shade-finder-visual.png';
 import mascotMeasure from './assets/mascot-measure.png';
@@ -19,21 +17,22 @@ import './hero.css';
 import './header.css';
 import './lower-home.css';
 import './catalog-viewer.css';
+import './product-details.css';
+import { ProductDetails } from './ProductDetails';
+import { SiteHeader, HeaderLogo } from './SiteHeader';
+import { CatalogFlipbook, type CatalogFlipbookHandle } from './CatalogFlipbook';
+import { categories, type Product } from './products';
+import { ThemePull } from './ThemePull';
+import { MotorizationSection } from './MotorizationSection';
+import { useFullscreen } from './useFullscreen';
+import { useInitialHashScroll } from './useInitialHashScroll';
+import './theme.css';
 
 const benefits = [
-  { number: '01', title: 'FREE MEASUREMENT', text: 'Precise in-home measurements, taken by our team at no cost.', image: rollerImage },
-  { number: '02', title: 'FREE INSTALLATION', text: 'A clean, professional finish without the extra installation fee.', image: motorizedImage },
-  { number: '03', title: '5-YEAR WARRANTY', text: 'Long-term confidence in the quality of your custom window treatments.', image: blackoutImage },
-  { number: '04', title: 'MADE FOR YOUR SPACE', text: 'Every shade is considered around your windows, light, and daily life.', image: romanImage },
-];
-
-const categories = [
-  { title: 'Roller Shades', image: rollerImage },
-  { title: 'Zebra Shades', image: zebraImage },
-  { title: 'Roman Shades', image: romanImage },
-  { title: 'Motorized Shades', image: motorizedImage },
-  { title: 'Blackout Shades', image: blackoutImage },
-  { title: 'Solar / Screen Shades', image: solarImage },
+  { id: 'free-measurement', number: '01', title: 'FREE MEASUREMENT', text: 'Precise in-home measurements, taken by our team at no cost.', image: rollerImage },
+  { id: 'installation', number: '02', title: 'FREE INSTALLATION', text: 'A clean, professional finish without the extra installation fee.', image: motorizedImage },
+  { id: 'warranty', number: '03', title: '5-YEAR WARRANTY', text: 'Long-term confidence in the quality of your custom window treatments.', image: blackoutImage },
+  { id: 'custom-shades', number: '04', title: 'MADE FOR YOUR SPACE', text: 'Every shade is considered around your windows, light, and daily life.', image: romanImage },
 ];
 
 const processSteps = [
@@ -65,11 +64,6 @@ const footerSocials = [
   { label: 'Instagram', href: OFFICIAL_SOCIAL_URLS.instagram, icon: <InstagramIcon /> },
   { label: 'TikTok', href: OFFICIAL_SOCIAL_URLS.tiktok, icon: <TikTokIcon /> },
 ];
-
-function HeaderLogo({ white = false }: { white?: boolean }) {
-  const source = white ? '/images/passblinds-logo-white.png' : '/images/passblinds-logo.png';
-  return <a className={`brand brand-logo${white ? ' brand-logo--white' : ''}`} href="#home" aria-label="PassBlinds home"><img src={source} alt="PassBlinds" /></a>;
-}
 
 function AnimatedWhyHeading({ onVisible }: { onVisible?: () => void }) {
   const headingRef = useRef<HTMLHeadingElement>(null);
@@ -150,7 +144,7 @@ function ProcessSection() {
             <h2 id="process-heading"><span className="process-heading-line">SIMPLE FROM</span><br /><span className="process-heading-line">START TO FINISH.</span></h2>
           </div>
           <div className="process-intro__mascot">
-            <img src={mascotMeasure} alt="PassBlinds mascot holding a measuring tape" />
+            <img src={mascotMeasure} alt="PassBlinds mascot holding a measuring tape" width="1350" height="1165" />
           </div>
         </div>
         <div className="process-row">
@@ -186,7 +180,7 @@ type QuoteFormErrors = Partial<Record<keyof QuoteFormValues, string>>;
 
 const initialQuoteValues: QuoteFormValues = { fullName: '', phone: '', email: '', zip: '', treatment: '', details: '' };
 
-function QuoteRequestSection() {
+function QuoteRequestSection({ selectedTreatment }: { selectedTreatment: { title: string } | null }) {
   const [values, setValues] = useState<QuoteFormValues>(initialQuoteValues);
   const [errors, setErrors] = useState<QuoteFormErrors>({});
   const [status, setStatus] = useState<'idle' | 'submitting' | 'success' | 'error'>('idle');
@@ -195,6 +189,10 @@ function QuoteRequestSection() {
   const [isVisible, setIsVisible] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
   const quoteStartedAt = useRef(Date.now());
+
+  useEffect(() => {
+    if (selectedTreatment) setValues((current) => ({ ...current, treatment: selectedTreatment.title }));
+  }, [selectedTreatment]);
 
   useEffect(() => {
     const section = sectionRef.current;
@@ -255,7 +253,7 @@ function QuoteRequestSection() {
 
   return (
     <section className={`quote-request${isReady ? ' is-ready' : ''}${isVisible ? ' is-visible' : ''}`} id="quote" aria-labelledby="quote-heading" ref={sectionRef}>
-      <div className="lower-container quote-request__inner">
+      <div className="lower-container quote-request__inner" id="contact" data-scroll-align="center">
         <div className="quote-request__intro">
           <p className="eyebrow">START WITH A CONVERSATION</p>
           <h2 id="quote-heading">REQUEST A<br />FREE QUOTE.</h2>
@@ -317,69 +315,6 @@ function QuoteRequestSection() {
   );
 }
 
-function CatalogPdfPage({ pdf, pageNumber, zoom = 1, layoutZoom = zoom }: { pdf: PDFDocumentProxy; pageNumber: number; zoom?: number; layoutZoom?: number }) {
-  const pageFrameRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const frame = pageFrameRef.current;
-    if (!frame) return;
-    let cancelled = false;
-    let renderGeneration = 0;
-    let renderTask: { cancel: () => void; promise: Promise<unknown> } | undefined;
-
-    const renderPage = async () => {
-      const generation = ++renderGeneration;
-      renderTask?.cancel();
-      try {
-        const page = await pdf.getPage(pageNumber);
-        if (cancelled || generation !== renderGeneration) return;
-        // Honor only the PDF page's own rotation metadata. The catalog's
-        // content-level image matrices are local placements, not page rotation.
-        const rotation = ((page.rotate % 360) + 360) % 360;
-        const baseViewport = page.getViewport({ scale: 1, rotation });
-        const availableWidth = Math.max(frame.clientWidth / Math.max(layoutZoom, 1), 280);
-        const scale = Math.min(2, availableWidth / baseViewport.width);
-        const cssViewport = page.getViewport({ scale, rotation });
-        const outputScale = Math.min(window.devicePixelRatio || 1, 2);
-        const renderViewport = page.getViewport({ scale: scale * Math.max(zoom, 1) * outputScale, rotation });
-        const nextCanvas = document.createElement('canvas');
-        nextCanvas.setAttribute('aria-label', `Catalog page ${pageNumber}`);
-        nextCanvas.width = Math.ceil(renderViewport.width);
-        nextCanvas.height = Math.ceil(renderViewport.height);
-        nextCanvas.style.aspectRatio = `${cssViewport.width} / ${cssViewport.height}`;
-        const context = nextCanvas.getContext('2d');
-        if (!context || cancelled || generation !== renderGeneration) return;
-        // Render into an isolated canvas with no inherited transform. A
-        // cancelled/resized render can never reuse a partially transformed
-        // canvas or overwrite a newer page request.
-        context.setTransform(1, 0, 0, 1, 0, 0);
-        context.clearRect(0, 0, nextCanvas.width, nextCanvas.height);
-        const task = page.render({ canvas: nextCanvas, canvasContext: context, viewport: renderViewport });
-        renderTask = task;
-        await task.promise;
-        if (cancelled || generation !== renderGeneration || renderTask !== task) return;
-        renderTask = undefined;
-        frame.replaceChildren(nextCanvas);
-      } catch (renderError) {
-        if (!cancelled && (renderError as { name?: string }).name !== 'RenderingCancelledException') console.error(renderError);
-      }
-    };
-
-    renderPage();
-    const resizeObserver = typeof ResizeObserver === 'undefined' ? undefined : new ResizeObserver(renderPage);
-    resizeObserver?.observe(frame);
-    return () => {
-      cancelled = true;
-      renderGeneration += 1;
-      renderTask?.cancel();
-      resizeObserver?.disconnect();
-      frame.replaceChildren();
-    };
-  }, [pdf, pageNumber, zoom]);
-
-  return <div className="catalog-book__page" ref={pageFrameRef} />;
-}
-
 const clampCatalogZoom = (value: number) => Math.min(3, Math.max(1, Number(value.toFixed(2))));
 const touchDistance = (touches: { length: number; [index: number]: { clientX: number; clientY: number } }) => {
   if (touches.length < 2) return 0;
@@ -389,15 +324,21 @@ const touchDistance = (touches: { length: number; [index: number]: { clientX: nu
 };
 
 function CatalogViewer() {
+  const viewerRef = useRef<HTMLElement>(null);
+  const { isFullscreen, isPending, toggleFullscreen } = useFullscreen(viewerRef);
   const [pdf, setPdf] = useState<PDFDocumentProxy | null>(null);
   const [pageCount, setPageCount] = useState(0);
-  const [currentPage, setCurrentPage] = useState(1);
+  const [currentPage, setCurrentPage] = useState(() => {
+    const requestedPage = Number(new URLSearchParams(window.location.search).get('page'));
+    return Number.isInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1;
+  });
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(false);
   const [isMobile, setIsMobile] = useState(() => window.matchMedia('(max-width: 767px)').matches);
   const [zoom, setZoom] = useState(1);
-  const [renderZoom, setRenderZoom] = useState(1);
+  const previousZoom = useRef(1);
   const stageRef = useRef<HTMLDivElement>(null);
+  const flipbookRef = useRef<CatalogFlipbookHandle>(null);
   const touchStartX = useRef<number | null>(null);
   const pinchStartDistance = useRef<number | null>(null);
   const pinchStartZoom = useRef(1);
@@ -426,6 +367,7 @@ function CatalogViewer() {
         if (cancelled) return;
         setPdf(loadedPdf);
         setPageCount(loadedPdf.numPages);
+        setCurrentPage((page) => Math.min(page, loadedPdf.numPages));
         setIsLoading(false);
       }).catch(() => {
         if (!cancelled) {
@@ -446,20 +388,29 @@ function CatalogViewer() {
   }, []);
 
   useEffect(() => {
-    if (!isMobile) setCurrentPage((page) => page % 2 === 0 ? Math.max(1, page - 1) : page);
     setZoom(1);
-    setRenderZoom(1);
     stageRef.current?.scrollTo({ left: 0, top: 0, behavior: 'auto' });
   }, [isMobile]);
 
-  useEffect(() => {
-    const timeout = window.setTimeout(() => setRenderZoom(zoom), 120);
-    return () => window.clearTimeout(timeout);
+  useLayoutEffect(() => {
+    const stage = stageRef.current;
+    if (!stage) return;
+    const previous = previousZoom.current;
+    if (zoom === 1) {
+      stage.scrollLeft = stage.scrollTop = 0;
+    } else if (previous === 1) {
+      stage.scrollLeft = (stage.scrollWidth - stage.clientWidth) / 2;
+      stage.scrollTop = (stage.scrollHeight - stage.clientHeight) / 2;
+    } else {
+      const ratio = zoom / previous;
+      stage.scrollLeft = (stage.scrollLeft + stage.clientWidth / 2) * ratio - stage.clientWidth / 2;
+      stage.scrollTop = (stage.scrollTop + stage.clientHeight / 2) * ratio - stage.clientHeight / 2;
+    }
+    previousZoom.current = zoom;
   }, [zoom]);
 
   const resetZoom = () => {
     setZoom(1);
-    setRenderZoom(1);
     stageRef.current?.scrollTo({ left: 0, top: 0, behavior: 'auto' });
   };
   const updateZoom = (nextZoom: number) => {
@@ -468,13 +419,14 @@ function CatalogViewer() {
     if (next === 1) stageRef.current?.scrollTo({ left: 0, top: 0, behavior: 'auto' });
   };
 
-  const pageStep = isMobile ? 1 : 2;
-  const goToPage = (page: number) => {
-    resetZoom();
-    setCurrentPage(Math.min(Math.max(1, page), pageCount || 1));
+  const handlePrevious = () => {
+    if (zoom > 1) { resetZoom(); requestAnimationFrame(() => flipbookRef.current?.previous()); return; }
+    flipbookRef.current?.previous();
   };
-  const handlePrevious = () => goToPage(currentPage - pageStep);
-  const handleNext = () => goToPage(currentPage + pageStep);
+  const handleNext = () => {
+    if (zoom > 1) { resetZoom(); requestAnimationFrame(() => flipbookRef.current?.next()); return; }
+    flipbookRef.current?.next();
+  };
   const isAtEnd = isMobile ? currentPage >= pageCount : currentPage + 1 >= pageCount;
   const handleKeyDown = (event: ReactKeyboardEvent<HTMLDivElement>) => {
     if (event.key === 'ArrowLeft') { event.preventDefault(); handlePrevious(); }
@@ -484,6 +436,7 @@ function CatalogViewer() {
     if (event.key === '0') { event.preventDefault(); resetZoom(); }
   };
   const handleTouchStart = (event: ReactTouchEvent<HTMLDivElement>) => {
+    if (zoom === 1) return;
     if (event.touches.length >= 2) {
       pinchStartDistance.current = touchDistance(event.touches);
       pinchStartZoom.current = zoom;
@@ -519,6 +472,7 @@ function CatalogViewer() {
     }
   };
   const handleTouchEnd = (event: ReactTouchEvent<HTMLDivElement>) => {
+    if (zoom === 1) return;
     if (pinchStartDistance.current !== null) {
       pinchStartDistance.current = null;
       panStart.current = null;
@@ -583,14 +537,9 @@ function CatalogViewer() {
   };
 
   const secondPage = !isMobile && currentPage < pageCount ? currentPage + 1 : null;
-  const spreadStyle = { width: zoom === 1 ? 'min(100%, 1020px)' : `${zoom * 100}%` };
   return (
-    <main className="catalog-viewer">
-      <header className="catalog-viewer__header">
-        <a className="catalog-viewer__brand" href="/" aria-label="Back to PassBlinds home">PASS<span>BLINDS</span></a>
-        <div className="catalog-viewer__title"><span>THE COLLECTION</span><strong>DIGITAL CATALOG</strong></div>
-        <a className="catalog-viewer__download" href="/passblinds-catalog.pdf" download="passblinds-catalog.pdf">DOWNLOAD PDF</a>
-      </header>
+    <main className={`catalog-viewer${isFullscreen ? ' is-fullscreen' : ''}`} ref={viewerRef}>
+      <SiteHeader />
       <section className="catalog-viewer__content" aria-labelledby="catalog-viewer-heading">
         <p className="catalog-viewer__eyebrow">EXPLORE THE COLLECTION</p>
         <h1 id="catalog-viewer-heading">Materials made to live with.</h1>
@@ -598,24 +547,27 @@ function CatalogViewer() {
         {isLoading && <div className="catalog-viewer__state" role="status">Loading catalog…</div>}
         {error && <div className="catalog-viewer__state catalog-viewer__state--error" role="alert">We couldn’t load the catalog. <a href="/passblinds-catalog.pdf" target="_blank" rel="noopener noreferrer">Open the PDF directly</a>.</div>}
         {pdf && !error && <>
-          <div className={`catalog-book__stage${zoom > 1 ? ' is-zoomed' : ''}`} ref={stageRef} role="region" aria-label="PassBlinds catalog pages" tabIndex={0} onKeyDown={handleKeyDown} onTouchStart={handleTouchStart} onTouchMove={handleTouchMove} onTouchEnd={handleTouchEnd} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onPointerCancel={handlePointerUp}>
-            <div className="catalog-book__spread" style={spreadStyle} key={`${currentPage}-${isMobile ? 'mobile' : 'desktop'}`}>
-              <CatalogPdfPage pdf={pdf} pageNumber={currentPage} zoom={renderZoom} layoutZoom={zoom} />
-              {secondPage && <CatalogPdfPage pdf={pdf} pageNumber={secondPage} zoom={renderZoom} layoutZoom={zoom} />}
+          <div className="catalog-viewer__toolbar" role="group" aria-label="Catalog controls">
+            <div className="catalog-viewer__controls">
+              <button type="button" onClick={handlePrevious} disabled={currentPage <= 1} aria-label="Previous page"><ChevronLeft size={18} aria-hidden="true" /></button>
+              <span className="catalog-viewer__page-count" aria-live="polite"><small>{isMobile || !secondPage ? 'PAGE' : 'PAGES'}</small><strong>{currentPage}{secondPage ? `–${secondPage}` : ''} <i>/</i> {pageCount}</strong></span>
+              <button type="button" onClick={handleNext} disabled={isAtEnd} aria-label="Next page"><ChevronRight size={18} aria-hidden="true" /></button>
+            </div>
+            <div className="catalog-viewer__zoom-controls" aria-label="Zoom controls">
+              <button type="button" onClick={() => updateZoom(zoom - 0.25)} disabled={zoom <= 1} aria-label="Zoom out"><Minus size={16} aria-hidden="true" /></button>
+              <span aria-live="polite">{Math.round(zoom * 100)}%</span>
+              <button type="button" onClick={() => updateZoom(zoom + 0.25)} disabled={zoom >= 3} aria-label="Zoom in"><Plus size={16} aria-hidden="true" /></button>
+              <button type="button" className="catalog-viewer__zoom-reset" onClick={resetZoom} disabled={zoom === 1} aria-label="Fit catalog to screen" title="Fit to screen"><Maximize2 size={15} aria-hidden="true" /></button>
+            </div>
+            <div className="catalog-viewer__actions">
+              <button type="button" className="catalog-viewer__download" onClick={toggleFullscreen} disabled={isPending} aria-pressed={isFullscreen} aria-label={isFullscreen ? 'Exit full screen' : 'Open catalog in full screen'} title={isFullscreen ? 'Exit full screen (Esc)' : 'Full screen'}>{isFullscreen ? <Shrink size={17} aria-hidden="true" /> : <Expand size={17} aria-hidden="true" />}<span>{isFullscreen ? 'EXIT FULL SCREEN' : 'FULL SCREEN'}</span></button>
+              <a className="catalog-viewer__download" href="/passblinds-catalog.pdf" download="passblinds-catalog.pdf" aria-label="Download catalog PDF" title="Download PDF"><Download size={16} aria-hidden="true" /><span>DOWNLOAD PDF</span></a>
             </div>
           </div>
-          <div className="catalog-viewer__controls">
-            <button type="button" onClick={handlePrevious} disabled={currentPage <= 1} aria-label="Previous page">←</button>
-            <span aria-live="polite">{isMobile || !secondPage ? `PAGE ${currentPage} OF ${pageCount}` : `PAGES ${currentPage}–${secondPage} OF ${pageCount}`}</span>
-            <button type="button" onClick={handleNext} disabled={isAtEnd} aria-label="Next page">→</button>
+          <div className={`catalog-book__stage${zoom > 1 ? ' is-zoomed' : ''}`} ref={stageRef} role="region" aria-label="PassBlinds catalog pages" tabIndex={0} onKeyDown={handleKeyDown} onMouseDownCapture={(event) => { if (zoom > 1) event.stopPropagation(); }} onMouseMoveCapture={(event) => { if (zoom > 1) event.stopPropagation(); }} onMouseUpCapture={(event) => { if (zoom > 1) event.stopPropagation(); }} onTouchStartCapture={(event) => { if (zoom > 1) { event.stopPropagation(); handleTouchStart(event); } }} onTouchMoveCapture={(event) => { if (zoom > 1) { event.stopPropagation(); handleTouchMove(event); } }} onTouchEndCapture={(event) => { if (zoom > 1) { event.stopPropagation(); handleTouchEnd(event); } }} onPointerDown={handlePointerDown} onPointerMove={handlePointerMove} onPointerUp={handlePointerUp} onPointerCancel={handlePointerUp}>
+            <CatalogFlipbook ref={flipbookRef} pdf={pdf} page={currentPage} mobile={isMobile} zoom={zoom} onPageChange={setCurrentPage} />
           </div>
-          <div className="catalog-viewer__zoom-controls" aria-label="Zoom controls">
-            <button type="button" onClick={() => updateZoom(zoom - 0.25)} disabled={zoom <= 1} aria-label="Zoom out">−</button>
-            <span aria-live="polite">{Math.round(zoom * 100)}%</span>
-            <button type="button" onClick={() => updateZoom(zoom + 0.25)} disabled={zoom >= 3} aria-label="Zoom in">+</button>
-            <button type="button" className="catalog-viewer__zoom-reset" onClick={resetZoom} disabled={zoom === 1}>FIT</button>
-          </div>
-          <p className="catalog-viewer__hint">{isMobile ? 'SWIPE TO TURN · PINCH OR DOUBLE-TAP TO ZOOM' : 'USE THE ARROW KEYS OR CONTROLS TO BROWSE · + / − TO ZOOM'}</p>
+          <p className="catalog-viewer__hint">{zoom > 1 ? 'DRAG TO EXPLORE · FIT TO RETURN TO PAGE TURNING' : isMobile ? 'SWIPE OR TAP TO TURN THE PAGE · + TO ZOOM' : 'DRAG A PAGE OR CLICK TO TURN · ARROW KEYS TO BROWSE · + / − TO ZOOM'}</p>
         </>}
       </section>
     </main>
@@ -623,7 +575,23 @@ function CatalogViewer() {
 }
 
 function App() {
-  const [menuOpen, setMenuOpen] = useState(false);
+  useInitialHashScroll();
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
+  const [selectedTreatment, setSelectedTreatment] = useState<{ title: string } | null>(null);
+  const productTriggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const closeProduct = () => {
+    setSelectedProduct(null);
+    window.requestAnimationFrame(() => productTriggerRef.current?.focus({ preventScroll: true }));
+  };
+  const requestProductQuote = (product: Product) => {
+    setSelectedTreatment({ title: product.title });
+    closeProduct();
+    window.location.hash = 'quote';
+    window.requestAnimationFrame(() => {
+      document.querySelector<HTMLElement>('#quote input[name="fullName"]')?.focus({ preventScroll: true });
+    });
+  };
   const [whyMascotReady, setWhyMascotReady] = useState(false);
   const [whyMascotVisible, setWhyMascotVisible] = useState(false);
   const [activeCollectionIndex, setActiveCollectionIndex] = useState(0);
@@ -699,21 +667,9 @@ function App() {
   return (
     <main>
       <section className="hero" id="home">
-        <header className="site-header">
-          <HeaderLogo white />
-          <nav className={menuOpen ? 'nav is-open' : 'nav'} aria-label="Primary navigation">
-            <a href="#collection" onClick={() => setMenuOpen(false)}>PRODUCTS</a>
-            <a href="#approach" onClick={() => setMenuOpen(false)}>MOTORIZATION</a>
-            <a href="#collection" onClick={() => setMenuOpen(false)}>GALLERY</a>
-            <a href="#approach" onClick={() => setMenuOpen(false)}>ABOUT US</a>
-            <a href="#contact" onClick={() => setMenuOpen(false)}>CONTACT</a>
-            <a className="nav-mobile-cta" href="#quote" onClick={() => setMenuOpen(false)}>GET A FREE QUOTE <ArrowUpRight size={16} /></a>
-          </nav>
-          <a className="header-cta" href="#quote">GET A FREE QUOTE</a>
-          <button className="menu-toggle" type="button" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>
-            {menuOpen ? <X /> : <Menu />}
-          </button>
-        </header>
+        <SiteHeader home />
+
+        <ThemePull />
 
         <div className="hero-copy">
           <h1>CONTROL<br />THE LIGHT,<br />DEFINE THE<br />MOMENT.</h1>
@@ -740,13 +696,13 @@ function App() {
             </div>
             <div className="why-intro__visual">
               <div className={`why-intro__scene${whyMascotReady ? ' is-ready' : ''}${whyMascotVisible ? ' is-visible' : ''}`}>
-                <img src={whySceneImage} alt="PassBlinds mascot opening a beige roller shade beside a bright window" />
+                <img src={whySceneImage} alt="PassBlinds mascot opening a beige roller shade beside a bright window" width="1536" height="1024" />
               </div>
             </div>
           </div>
           <div className="benefit-list">
             {benefits.map((benefit) => (
-              <article key={benefit.number}>
+              <article id={benefit.id} key={benefit.number}>
                 <img className="benefit-reveal-image" src={benefit.image} alt="" aria-hidden="true" />
                 <div className="benefit-image-wash" aria-hidden="true" />
                 <div className="benefit-cover" aria-hidden="true" />
@@ -758,8 +714,8 @@ function App() {
         </div>
       </section>
 
-      <section className="category-section" id="collection" aria-labelledby="products-heading">
-        <div className="lower-container lower-container--wide">
+      <section className="category-section" aria-labelledby="products-heading">
+        <div className="lower-container lower-container--wide" id="collection">
           <div className="section-intro section-intro--split">
             <div><p className="eyebrow">THE COLLECTION</p><h2 id="products-heading">SHADES FOR<br />EVERY KIND OF LIGHT.</h2></div>
             <p>Explore a considered range of custom window treatments designed for comfort, privacy, and everyday beauty.</p>
@@ -767,17 +723,18 @@ function App() {
           <p className="collection-swipe-hint" aria-hidden="true">SWIPE TO EXPLORE <MoveRight size={14} /></p>
           <div className="category-grid" ref={collectionGridRef}>
             {categories.map((category, index) => (
-              <article className="category-card" data-index={index} key={category.title}>
-                <a href="#contact" aria-label={`Explore ${category.title}`}>
-                  <div className="category-card__image"><img src={category.image} alt={`${category.title} in a premium residential interior`} /></div>
+              <article id={category.id} className="category-card" data-index={index} key={category.title}>
+                <button type="button" className="category-card__trigger" aria-label={`Explore ${category.title}`} aria-haspopup="dialog" onClick={(event) => { productTriggerRef.current = event.currentTarget; setSelectedProduct(category); }}>
+                  <div className="category-card__image"><img src={category.image} alt={category.imageAlt} loading="lazy" /></div>
                   <div className="category-card__meta"><span>0{index + 1}</span><h3>{category.title}</h3><b>EXPLORE <MoveRight size={15} aria-hidden="true" /></b></div>
-                </a>
+                </button>
               </article>
             ))}
           </div>
           <div className="collection-progress" role="group" aria-label="Product carousel progress">
             {categories.map((category, index) => <button key={category.title} type="button" className={activeCollectionIndex === index ? 'is-active' : ''} aria-label={`Show ${category.title}`} aria-current={activeCollectionIndex === index ? 'true' : undefined} onClick={() => scrollToCollectionCard(index)} />)}
           </div>
+          <MotorizationSection />
         </div>
       </section>
 
@@ -787,17 +744,17 @@ function App() {
             <p className="eyebrow">EXPLORE THE COLLECTION</p>
             <h2 id="catalog-heading">MATERIALS MADE<br />TO LIVE WITH.</h2>
             <p>Find the right texture, privacy level, and light control for every room.</p>
-            <a className="lower-button" href="/catalog" target="_blank" rel="noopener noreferrer">VIEW CATALOG <MoveRight size={16} aria-hidden="true" /></a>
+            <a className="lower-button" href="/catalog" target="_self">VIEW CATALOG <MoveRight size={16} aria-hidden="true" /></a>
           </div>
           <div className={`catalog-feature__visual${catalogVisualReady ? ' is-ready' : ''}${catalogVisualVisible ? ' is-visible' : ''}`} ref={catalogVisualRef}>
-            <img src={catalogImage} alt="PassBlinds lookbook resting on a table in a sunlit interior with wood and aluminum blinds" />
+            <img src={catalogImage} alt="PassBlinds lookbook resting on a table in a sunlit interior with wood and aluminum blinds" width="1536" height="1024" />
           </div>
         </div>
       </section>
 
       <ProcessSection />
 
-      <section className={`lower-cta cta-reveal${ctaReady ? ' is-ready' : ''}${ctaVisible ? ' is-visible' : ''}`} id="contact" aria-labelledby="cta-heading" ref={ctaRef}>
+      <section className={`lower-cta cta-reveal${ctaReady ? ' is-ready' : ''}${ctaVisible ? ' is-visible' : ''}`} aria-labelledby="cta-heading" ref={ctaRef}>
         <img src={finalCtaImage} alt="Custom zebra shades filtering natural light in a premium living room" />
         <div className="lower-cta__overlay" aria-hidden="true" />
         <div className="lower-cta__daylight" aria-hidden="true" />
@@ -809,19 +766,21 @@ function App() {
         </div>
       </section>
 
-      <QuoteRequestSection />
+      <QuoteRequestSection selectedTreatment={selectedTreatment} />
 
-      <footer className="lower-footer">
+      {selectedProduct && <ProductDetails product={selectedProduct} onClose={closeProduct} onRequestQuote={requestProductQuote} />}
+
+      <footer className="lower-footer" role="contentinfo">
         <div className="lower-container lower-footer__grid">
-          <div className="lower-footer__brand"><HeaderLogo /><p>Custom window treatments designed around your space, your light, and your lifestyle.</p></div>
-          <nav aria-labelledby="footer-products"><h2 id="footer-products">PRODUCTS</h2><a href="#collection">Roller Shades</a><a href="#collection">Zebra Shades</a><a href="#collection">Roman Shades</a><a href="#collection">Motorized Shades</a><a href="#collection">Blackout Shades</a><a href="#collection">Solar / Screen Shades</a></nav>
-          <nav aria-labelledby="footer-company"><h2 id="footer-company">COMPANY</h2><a href="#approach">Why Pass Blinds</a><a href="#catalog">Catalog</a><a href="#process">How It Works</a></nav>
-          <nav aria-labelledby="footer-support"><h2 id="footer-support">SUPPORT</h2><a href="#approach">Free Measurement</a><a href="#approach">Installation</a><a href="#approach">Warranty</a><a href="#contact">Contact</a></nav>
-          <div className="lower-footer__contact"><h2>GET IN TOUCH</h2><p>Start with a free in-home consultation.</p><div className="lower-footer__contact-details"><a href="tel:+18482520633">+1 (848) 252-0633</a><a href="mailto:info@passblinds.com">info@passblinds.com</a></div><a href="/#quote">GET A FREE QUOTE <MoveRight size={14} aria-hidden="true" /></a><div className="lower-footer__socials" aria-label="Social media">
+          <div className="lower-footer__brand"><HeaderLogo white /><p>Custom window treatments designed around your space, your light, and your lifestyle.</p></div>
+          <nav aria-labelledby="footer-products"><h2 id="footer-products">PRODUCTS</h2>{categories.map((category) => <a key={category.id} href={`#${category.id}`}>{category.title}</a>)}</nav>
+          <nav aria-labelledby="footer-company"><h2 id="footer-company">COMPANY</h2><a href="#approach">Why Pass Blinds</a><a href="/catalog">Catalog</a><a href="#process">How It Works</a></nav>
+          <nav aria-labelledby="footer-support"><h2 id="footer-support">SUPPORT</h2><a href="#free-measurement">Free Measurement</a><a href="#installation">Installation</a><a href="#warranty">Warranty</a><a href="#contact">Contact</a></nav>
+          <div className="lower-footer__contact"><h2>GET IN TOUCH</h2><p>Start with a free in-home consultation.</p><div className="lower-footer__contact-details"><a href="tel:+18482520633">+1 (848) 252-0633</a><a href="mailto:info@passblinds.com">info@passblinds.com</a></div><a href="/#quote">GET A FREE QUOTE <MoveRight size={14} aria-hidden="true" /></a><div className="lower-footer__socials" role="group" aria-label="Social media">
             {footerSocials.map((social) => <a key={social.label} className="lower-footer__social" href={social.href || '#contact'} aria-label={social.label} aria-disabled={!social.href} data-missing-url={!social.href ? 'true' : undefined} title={!social.href ? `Add official ${social.label} URL` : undefined} target={social.href ? '_blank' : undefined} rel={social.href ? 'noopener noreferrer' : undefined} onClick={!social.href ? (event) => event.preventDefault() : undefined}>{social.icon}</a>)}
           </div></div>
         </div>
-        <div className="lower-footer__bar"><div className="lower-container lower-footer__bottom"><small>&copy; 2026 Pass Blinds. All rights reserved.</small><a href="#home">BACK TO TOP ↑</a></div></div>
+        <div className="lower-footer__bar"><div className="lower-container lower-footer__bottom"><small>&copy; {new Date().getFullYear()} Pass Blinds. All rights reserved.</small><a href="#home">BACK TO TOP ↑</a></div></div>
       </footer>
       <a className="floating-whatsapp" href={OFFICIAL_SOCIAL_URLS.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat with PassBlinds on WhatsApp">
         <WhatsAppIcon />
@@ -831,4 +790,4 @@ function App() {
   );
 }
 
-createRoot(document.getElementById('root')!).render(<StrictMode>{window.location.pathname === '/catalog' ? <CatalogViewer /> : <App />}</StrictMode>);
+createRoot(document.getElementById('root')!).render(<StrictMode>{window.location.pathname.replace(/\/$/, '') === '/catalog' ? <CatalogViewer /> : <App />}</StrictMode>);
