@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
-import nightRoom from './assets/hero-night-closed.png';
+import { imageAssets } from './imageAssets';
+const nightRoom = imageAssets.night.src;
 import { heroFrame, shadePanels, type HeroFrameBounds } from './heroScene';
 import { lightFadeMs, lightDimMs, shadeStaggerMs, shadeTravelMs } from './theme';
 
@@ -28,12 +29,12 @@ export function HeroRoom({ progress, lightsOn, isOpening, isNight, onFrameChange
   return (
     <div ref={sceneRef} className={`hero-room${lightsOn ? ' lights-on' : ''}${isOpening ? ' is-opening' : ''}${isNight ? ' is-night' : ''}`} style={timing} aria-hidden="true">
       <div className="hero-room__frame" style={frame}>
-        <img className="hero-room__ambience" src={nightRoom} alt="" decoding="async" />
+        <img className="hero-room__ambience" src={nightRoom} alt="" decoding="async" loading="eager" fetchPriority="low" />
         {shadePanels(progress).map((panel, index) => <div className="hero-room__panel" key={index} style={{ '--panel-delay': `${index * shadeStaggerMs}ms`, '--panel-opacity': progress > 0 ? 1 : 0 } as CSSProperties}>
-          <img className="hero-room__shades" src={nightRoom} alt="" decoding="async" style={{ clipPath: panel.fabric }} />
+          <img className="hero-room__shades" src={nightRoom} alt="" decoding="async" loading="eager" fetchPriority="low" style={{ clipPath: panel.fabric }} />
           <div className="hero-room__hem" style={{ clipPath: panel.hem }} />
         </div>)}
-        <img className="hero-room__lit" src={nightRoom} alt="" decoding="async" />
+        <img className="hero-room__lit" src={nightRoom} alt="" decoding="async" loading="eager" fetchPriority="low" />
         <div className="hero-room__warmth" />
       </div>
     </div>

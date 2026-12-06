@@ -1,0 +1,23 @@
+{
+  "base": {"fullName":"Jane Doe","phone":"+1 (848) 555-0123","email":"jane@example.com","zip":"08817","treatment":"Roller Shades","details":"Two bedrooms\nMore privacy"},
+  "cases": [
+    {"name":"valid required fields", "patch":{}, "valid":true},
+    {"name":"optional fields empty", "patch":{"treatment":"","details":""}, "valid":true},
+    {"name":"unicode and surrounding whitespace", "patch":{"fullName":"  Zoë 李  "}, "valid":true},
+    {"name":"ZIP plus four", "patch":{"zip":"08817-1234"}, "valid":true},
+    {"name":"plus email", "patch":{"email":"jane.doe+quote@example.co.uk"}, "valid":true},
+    {"name":"single character name", "patch":{"fullName":"J"}, "valid":false},
+    {"name":"missing name", "patch":{"fullName":" "}, "valid":false},
+    {"name":"header injection", "patch":{"fullName":"Jane\r\nBcc: other@example.com"}, "valid":false},
+    {"name":"not enough phone digits", "patch":{"phone":"+()----"}, "valid":false},
+    {"name":"phone letters", "patch":{"phone":"555-flowers"}, "valid":false},
+    {"name":"phone newline", "patch":{"phone":"555\n1234567"}, "valid":false},
+    {"name":"invalid email", "patch":{"email":"jane@example"}, "valid":false},
+    {"name":"consecutive email dots", "patch":{"email":"jane..doe@example.com"}, "valid":false},
+    {"name":"invalid domain hyphen", "patch":{"email":"jane@-example.com"}, "valid":false},
+    {"name":"bad ZIP", "patch":{"zip":"ABCDE"}, "valid":false},
+    {"name":"unlisted treatment", "patch":{"treatment":"Unknown shade"}, "valid":false},
+    {"name":"details control characters", "patch":{"details":"hello\u0000there"}, "valid":false},
+    {"name":"details multiline with tabs", "patch":{"details":"Room one\r\nRoom two\tblackout"}, "valid":true}
+  ]
+}

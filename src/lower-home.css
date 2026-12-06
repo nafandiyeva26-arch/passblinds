@@ -33,7 +33,7 @@
 .why-intro__scene.is-ready img { opacity:0; transform:translateY(15px); }
 .why-intro__scene.is-visible img { animation:why-scene-enter 700ms cubic-bezier(.22,1,.36,1) 1 both; }
 
-.lower-why { padding:clamp(80px,7.5vw,112px) 0; background:var(--lower-ivory); }
+.lower-why { padding:clamp(80px,7.5vw,112px) 0; background:var(--lower-ivory); overflow-x:clip; }
 .benefit-list { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid rgba(48,47,44,.18); border-bottom:1px solid rgba(48,47,44,.18); }
 .benefit-list article { position:relative; isolation:isolate; min-height:300px; overflow:hidden; padding:32px 28px 34px; background:var(--lower-ivory); }
 .benefit-list article:not(:last-child) { border-right:1px solid rgba(48,47,44,.14); }

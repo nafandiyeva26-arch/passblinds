@@ -1,0 +1,799 @@
+[
+  {
+    "path": "src/category-blackout-shades.png",
+    "bytes": 2413229,
+    "references": [
+      "src/main.tsx"
+    ],
+    "hash": "b6df7a4e37889d59f3a5d6cd472b3d2c3e069c56c32dd174330bde2af9bed28d",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "color_type": 2,
+    "key": "blackout",
+    "output": "src/assets/optimized/category-blackout-shades.webp",
+    "width": 1122,
+    "height": 1402,
+    "lossless": false,
+    "variants": [
+      {
+        "width": 480,
+        "file": "src/assets/optimized/category-blackout-shades-480.webp",
+        "bytes": 63836,
+        "sha256": "247190434683209fb694b74ec5a15c060633401f4ea7dad470332145f2bdc022"
+      },
+      {
+        "width": 960,
+        "file": "src/assets/optimized/category-blackout-shades-960.webp",
+        "bytes": 213470,
+        "sha256": "7127967c2010a6d540a452524903cf83484d3cbe955180a160e4fbd6355817cf"
+      },
+      {
+        "width": 1122,
+        "file": "src/assets/optimized/category-blackout-shades.webp",
+        "bytes": 329640,
+        "sha256": "eca535f4286a3257aa2ed9444e2c3922c6e6dba770c6d1dbb5cdd025bfb8fc75"
+      }
+    ],
+    "ssim_db": 18.35,
+    "ssim_score": 0.9853782282554329
+  },
+  {
+    "path": "src/category-roman-shades.png",
+    "bytes": 2609210,
+    "references": [
+      "src/main.tsx"
+    ],
+    "hash": "048febb1cbc384bb401a803d31357ef28623c3051bee3e6a2846b75c8d2d8604",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "color_type": 2,
+    "key": "roman",
+    "output": "src/assets/optimized/category-roman-shades.webp",
+    "width": 1122,
+    "height": 1402,
+    "lossless": false,
+    "variants": [
+      {
+        "width": 480,
+        "file": "src/assets/optimized/category-roman-shades-480.webp",
+        "bytes": 90672,
+        "sha256": "e054beb0c624a588563b38b207fff512229a1ef210294c306d48cd87b024de0b"
+      },
+      {
+        "width": 960,
+        "file": "src/assets/optimized/category-roman-shades-960.webp",
+        "bytes": 287632,
+        "sha256": "f6251ceae0e7fa7524cb3897548c651f58815fb4e99c23bb375d4bd63391a9cf"
+      },
+      {
+        "width": 1122,
+        "file": "src/assets/optimized/category-roman-shades.webp",
+        "bytes": 426764,
+        "sha256": "38a2ee8df1aa590f6af866f61fc312ff57fc6f4f093e5e1db0d86e6f0bd2bf46"
+      }
+    ],
+    "ssim_db": 19.27,
+    "ssim_score": 0.9881695844427484
+  },
+  {
+    "path": "src/product-wood-aluminum-blinds.png",
+    "bytes": 2145310,
+    "references": [
+      "src/products.ts"
+    ],
+    "hash": "17c334e408991b717876b532d050c90f982d8bdc3706bba76976b3b96e39387b",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "color_type": 2,
+    "key": "wood",
+    "output": "src/assets/optimized/product-wood-aluminum-blinds.webp",
+    "width": 1122,
+    "height": 1402,
+    "lossless": false,
+    "variants": [
+      {
+        "width": 480,
+        "file": "src/assets/optimized/product-wood-aluminum-blinds-480.webp",
+        "bytes": 73588,
+        "sha256": "5f61e1b4f725596708dfc7a238fd22c5008f09c38218064fac412f80196883c3"
+      },
+      {
+        "width": 960,
+        "file": "src/assets/optimized/product-wood-aluminum-blinds-960.webp",
+        "bytes": 206180,
+        "sha256": "30b8eb7e762ae09e98744995a4f4fbf1674fb8a5291e37be341e6019d4e5d7aa"
+      },
+      {
+        "width": 1122,
+        "file": "src/assets/optimized/product-wood-aluminum-blinds.webp",
+        "bytes": 283672,
+        "sha256": "8f1b1e0abd304b0d159359d7a83286f6505cb361c50c5b8a367161713298189f"
+      }
+    ],
+    "ssim_db": 19.4,
+    "ssim_score": 0.9885184637850312
+  },
+  {
+    "path": "src/catalog-lookbook.png",
+    "bytes": 2310492,
+    "references": [
+      "src/main.tsx"
+    ],
+    "hash": "13e6b83cede63649f96568e2ff0385886ccca49d6cd6c47e09c025906ed1ecf8",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "color_type": 2,
+    "key": "catalog",
+    "output": "src/assets/optimized/catalog-lookbook.webp",
+    "width": 1536,
+    "height": 1024,
+    "lossless": false,
+    "variants": [
+      {
+        "width": 480,
+        "file": "src/assets/optimized/catalog-lookbook-480.webp",
+        "bytes": 48170,
+        "sha256": "56f1b0ef2e9064b04683e9ae4d1b56fe244faf85aab77e0aa81ab524081b912e"
+      },
+      {
+        "width": 960,
+        "file": "src/assets/optimized/catalog-lookbook-960.webp",
+        "bytes": 133424,
+        "sha256": "43e3c321f58ff176ef480bdfe6b6d9ee91f934f2fd2789b3dc1d363d586a713f"
+      },
+      {
+        "width": 1536,
+        "file": "src/assets/optimized/catalog-lookbook.webp",
+        "bytes": 285522,
+        "sha256": "dc9940bfe7954918181d0c3954f01e587047f87e73861e8e974df0065d82ea72"
+      }
+    ],
+    "ssim_db": 19.08,
+    "ssim_score": 0.9876405256655549
+  },
+  {
+    "path": "src/new hero2.png",
+    "bytes": 2185822,
+    "references": [
+      "src/hero.css"
+    ],
+    "hash": "0e6291dccb9dcca73b3d879120dbe98ad20539741c2f58c418dfb68b5afee148",
+    "dimensions": [
+      1710,
+      920
+    ],
+    "color_type": 2,
+    "key": "hero",
+    "output": "src/assets/optimized/new-hero2.webp",
+    "width": 1710,
+    "height": 920,
+    "lossless": false,
+    "variants": [
+      {
+        "width": 1710,
+        "file": "src/assets/optimized/new-hero2.webp",
+        "bytes": 272228,
+        "sha256": "9f9a7921c95c8c0df46f949bcee86ba7d4665a071ebf5f1f7ca069f038fac33a"
+      }
+    ],
+    "ssim_db": 18.22,
+    "ssim_score": 0.9849339293381326
+  },
+  {
+    "path": "src/product-cellular-shades.png",
+    "bytes": 2160192,
+    "references": [
+      "src/products.ts"
+    ],
+    "hash": "f113263b6bd5284f137e1303c79632b16c8fc72c3e1942af5a93c0cf9a704a98",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "color_type": 2,
+    "key": "honeycomb",
+    "output": "src/assets/optimized/product-cellular-shades.webp",
+    "width": 1122,
+    "height": 1402,
+    "lossless": false,
+    "variants": [
+      {
+        "width": 480,
+        "file": "src/assets/optimized/product-cellular-shades-480.webp",
+        "bytes": 59524,
+        "sha256": "0b810531a5fe80467eb6bb70ab110e56365f87d8076f9a2058aad47f7428dc8b"
+      },
+      {
+        "width": 960,
+        "file": "src/assets/optimized/product-cellular-shades-960.webp",
+        "bytes": 183982,
+        "sha256": "8ba9b65208b151208ffd66fa8060d51f6acc10786fa7cd203f0e25e91ea2828f"
+      },
+      {
+        "width": 1122,
+        "file": "src/assets/optimized/product-cellular-shades.webp",
+        "bytes": 262998,
+        "sha256": "c3c9fc96c7b38da7f0f066c57595399aeb2c515e7ede15cceca9bacfd90f6e70"
+      }
+    ],
+    "ssim_db": 18.33,
+    "ssim_score": 0.9853107372235613
+  },
+  {
+    "path": "src/product-zebra-shades.png",
+    "bytes": 1876878,
+    "references": [
+      "src/products.ts"
+    ],
+    "hash": "cb0df62c2c678c9706082ad7a667ce49b14e77d0e0aa4fc014b3374555c804b1",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "color_type": 2,
+    "key": "zebra",
+    "output": "src/assets/optimized/product-zebra-shades.webp",
+    "width": 1122,
+    "height": 1402,
+    "lossless": false,
+    "variants": [
+      {
+        "width": 480,
+        "file": "src/assets/optimized/product-zebra-shades-480.webp",
+        "bytes": 42466,
+        "sha256": "c6edfbb2e5c80c6d5a2f947752cd73f4d9cb5690679c6a47bf09086f124e0a58"
+      },
+      {
+        "width": 960,
+        "file": "src/assets/optimized/product-zebra-shades-960.webp",
+        "bytes": 114268,
+        "sha256": "722086a54b2d1f025516a4f9d8ae5dcc523bc47c7f30f5a6ea649433e5bb7939"
+      },
+      {
+        "width": 1122,
+        "file": "src/assets/optimized/product-zebra-shades.webp",
+        "bytes": 166538,
+        "sha256": "1bc1b626c5112b4fdd18a892284ed1e413fb70d24e5637382297554a4a833e1d"
+      }
+    ],
+    "ssim_db": 18.06,
+    "ssim_score": 0.9843685235735905
+  },
+  {
+    "path": "src/product-triple-shades.png",
+    "bytes": 2036022,
+    "references": [
+      "src/products.ts"
+    ],
+    "hash": "3a60291778ede9ed437d9b9830f4040bde4f8affe25e082600bd0232037a2138",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "color_type": 2,
+    "key": "triple",
+    "output": "src/assets/optimized/product-triple-shades.webp",
+    "width": 1122,
+    "height": 1402,
+    "lossless": false,
+    "variants": [
+      {
+        "width": 480,
+        "file": "src/assets/optimized/product-triple-shades-480.webp",
+        "bytes": 53512,
+        "sha256": "2df561e56999fd3c60e6e7022cbff164481c1ba5df3a8cebf364ebd65971d345"
+      },
+      {
+        "width": 960,
+        "file": "src/assets/optimized/product-triple-shades-960.webp",
+        "bytes": 160486,
+        "sha256": "88e9d16e72d64ea6d9d53c97ef48ab839ff85ed9eec46db708ac89760aba42ca"
+      },
+      {
+        "width": 1122,
+        "file": "src/assets/optimized/product-triple-shades.webp",
+        "bytes": 236558,
+        "sha256": "8ce256dd86874e2c04c17c1db779012e2c530978a6c26ab423ad8f5e72c23dc6"
+      }
+    ],
+    "ssim_db": 18.91,
+    "ssim_score": 0.9871471334005638
+  },
+  {
+    "path": "src/product-roller-shades.png",
+    "bytes": 2359033,
+    "references": [
+      "src/main.tsx",
+      "src/products.ts"
+    ],
+    "hash": "c9eeee2ef870f594e28dbee143ced1c80a89ce34ce582d221f36becf92161097",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "color_type": 2,
+    "key": "roller",
+    "output": "src/assets/optimized/product-roller-shades.webp",
+    "width": 1122,
+    "height": 1402,
+    "lossless": false,
+    "variants": [
+      {
+        "width": 480,
+        "file": "src/assets/optimized/product-roller-shades-480.webp",
+        "bytes": 52956,
+        "sha256": "db67ab6d75a9ea1af5aa82caef0a60b408d474604dec759552f1ee219bbb3c2b"
+      },
+      {
+        "width": 960,
+        "file": "src/assets/optimized/product-roller-shades-960.webp",
+        "bytes": 188080,
+        "sha256": "101a2326296cd5f7f62bf7e992311b364a97ad7d4a1735f9351ba3f25804477d"
+      },
+      {
+        "width": 1122,
+        "file": "src/assets/optimized/product-roller-shades.webp",
+        "bytes": 293260,
+        "sha256": "b0d5b7133a87523b67c7d6df287f1235811c8931b93b8193b04b28849e63284c"
+      }
+    ],
+    "ssim_db": 17.48,
+    "ssim_score": 0.9821351242514795
+  },
+  {
+    "path": "src/shade-finder-visual.png",
+    "bytes": 2118717,
+    "references": [
+      "src/main.tsx"
+    ],
+    "hash": "6e0a7675f190371af63e1ddbbd3812ef170b6b662220cc7146b7bb3725ca601d",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "color_type": 2,
+    "key": "cta",
+    "output": "src/assets/optimized/shade-finder-visual.webp",
+    "width": 1122,
+    "height": 1402,
+    "lossless": false,
+    "variants": [
+      {
+        "width": 480,
+        "file": "src/assets/optimized/shade-finder-visual-480.webp",
+        "bytes": 49876,
+        "sha256": "f4aa790ff6afaaea14d5e7239d12e3b9ecc931bb4f7003ec703b0c8fbc8e8c16"
+      },
+      {
+        "width": 960,
+        "file": "src/assets/optimized/shade-finder-visual-960.webp",
+        "bytes": 164194,
+        "sha256": "e34c3da45933a9c24777005341d443c33537347ca04216263766973efe043f72"
+      },
+      {
+        "width": 1122,
+        "file": "src/assets/optimized/shade-finder-visual.webp",
+        "bytes": 220344,
+        "sha256": "523bff2fc621ed250e63193c4e0ad145bdf026152aaf5ad5551b07e65e435125"
+      }
+    ],
+    "ssim_db": 16.98,
+    "ssim_score": 0.9799552797263484
+  },
+  {
+    "path": "src/product-vertical-shades.png",
+    "bytes": 2043888,
+    "references": [
+      "src/products.ts"
+    ],
+    "hash": "596b7fdf8aa647ea02771d4f471eafc2cf0ae2625a578810675a36ba83987467",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "color_type": 2,
+    "key": "lohas",
+    "output": "src/assets/optimized/product-vertical-shades.webp",
+    "width": 1122,
+    "height": 1402,
+    "lossless": false,
+    "variants": [
+      {
+        "width": 480,
+        "file": "src/assets/optimized/product-vertical-shades-480.webp",
+        "bytes": 49342,
+        "sha256": "3e9e2360bd2e01dfc4bea4dc26f1bd28d1c7b4d8894e3cb1845820c86faf27f6"
+      },
+      {
+        "width": 960,
+        "file": "src/assets/optimized/product-vertical-shades-960.webp",
+        "bytes": 149300,
+        "sha256": "4835bb33dc191bff9ee53f501bf484fa5021b9d5e26c9b03e2636100faffc1f9"
+      },
+      {
+        "width": 1122,
+        "file": "src/assets/optimized/product-vertical-shades.webp",
+        "bytes": 219752,
+        "sha256": "2f8bd0c80837bd4c8783bae4ee0ca764bdb651d55a5b11592d9abf08089babf5"
+      }
+    ],
+    "ssim_db": 18.77,
+    "ssim_score": 0.9867260554227026
+  },
+  {
+    "path": "src/product-motorized-shades.png",
+    "bytes": 2084234,
+    "references": [
+      "src/main.tsx"
+    ],
+    "hash": "4d68bfe333430e70a3408a77fd320e5791fd678e519072f06ef8f51df77e199d",
+    "dimensions": [
+      1122,
+      1402
+    ],
+    "color_type": 2,
+    "key": "motorized",
+    "output": "src/assets/optimized/product-motorized-shades.webp",
+    "width": 1122,
+    "height": 1402,
+    "lossless": false,
+    "variants": [
+      {
+        "width": 480,
+        "file": "src/assets/optimized/product-motorized-shades-480.webp",
+        "bytes": 46778,
+        "sha256": "aef6d8416955864622ad234305147235d9f7f3e2cf9be00cbf088551dfb69ef7"
+      },
+      {
+        "width": 960,
+        "file": "src/assets/optimized/product-motorized-shades-960.webp",
+        "bytes": 144700,
+        "sha256": "2e72987dfe89dbe53292bec62aaee3e09ed4228d4213a80835b806b34a76b78a"
+      },
+      {
+        "width": 1122,
+        "file": "src/assets/optimized/product-motorized-shades.webp",
+        "bytes": 226800,
+        "sha256": "10508a583427ca80f7ee6e83df88cb3b746d7dc39d3eab913e1f72b49ce05c60"
+      }
+    ],
+    "ssim_db": 17.66,
+    "ssim_score": 0.9828604269249157
+  },
+  {
+    "path": "src/assets/mascot-measure.png",
+    "bytes": 1462232,
+    "references": [
+      "src/main.tsx"
+    ],
+    "hash": "1b8f07d0945ecd7a860a9a7e871cedde3f459cd491255c72e637df46429665cf",
+    "dimensions": [
+      1350,
+      1165
+    ],
+    "color_type": 6,
+    "key": "measure",
+    "output": "src/assets/optimized/mascot-measure.webp",
+    "width": 1350,
+    "height": 1165,
+    "lossless": true,
+    "variants": [
+      {
+        "width": 256,
+        "file": "src/assets/optimized/mascot-measure-256.webp",
+        "bytes": 50482,
+        "sha256": "c6af189e540715c0ebae5c2b67b909220bd88e219a4b2866706bd88df59fc521"
+      },
+      {
+        "width": 512,
+        "file": "src/assets/optimized/mascot-measure-512.webp",
+        "bytes": 163108,
+        "sha256": "5a4162d1f7a6be71f96c43c7e8e31159a5ed99accf9c0c8e93bd73562cb4d9e5"
+      },
+      {
+        "width": 1350,
+        "file": "src/assets/optimized/mascot-measure.webp",
+        "bytes": 954100,
+        "sha256": "fdc00e1fccc2d3dd91b80d47dbab2b2aaa81978e7a1614facce8b744c4158d90"
+      }
+    ],
+    "ssim_db": 99.0,
+    "ssim_score": 1.0
+  },
+  {
+    "path": "src/assets/why-passblinds-scene.png",
+    "bytes": 2048975,
+    "references": [
+      "src/main.tsx"
+    ],
+    "hash": "ce413c9df4602c7035793eb5303ab172f48c526350d057caced954d9c0e8d728",
+    "dimensions": [
+      1536,
+      1024
+    ],
+    "color_type": 6,
+    "key": "why",
+    "output": "src/assets/optimized/why-passblinds-scene.webp",
+    "width": 1536,
+    "height": 1024,
+    "lossless": true,
+    "variants": [
+      {
+        "width": 480,
+        "file": "src/assets/optimized/why-passblinds-scene-480.webp",
+        "bytes": 142530,
+        "sha256": "bcb19cd29f26dffccb93e6434b18a173e1f6b31ee5d42cd194fae3c5e25b2353"
+      },
+      {
+        "width": 960,
+        "file": "src/assets/optimized/why-passblinds-scene-960.webp",
+        "bytes": 524900,
+        "sha256": "c0f8cdc9b9f22894cf23ec999a981ab25b6e46970fade721efd8b25bfc33184a"
+      },
+      {
+        "width": 1536,
+        "file": "src/assets/optimized/why-passblinds-scene.webp",
+        "bytes": 1302152,
+        "sha256": "e7b1823a30e066915ec0ae024208440ab15d34b72f36b8257b7bd452fffd3412"
+      }
+    ],
+    "ssim_db": 99.0,
+    "ssim_score": 1.0
+  },
+  {
+    "path": "src/assets/hero-night-closed.png",
+    "bytes": 2319170,
+    "references": [
+      "src/HeroRoom.tsx"
+    ],
+    "hash": "68cfcb2b8a7b227ac16c20eccc9b936241028870622956d6e52b9328339f68e0",
+    "dimensions": [
+      1710,
+      920
+    ],
+    "color_type": 2,
+    "key": "night",
+    "output": "src/assets/optimized/hero-night-closed.webp",
+    "width": 1710,
+    "height": 920,
+    "lossless": false,
+    "variants": [
+      {
+        "width": 1710,
+        "file": "src/assets/optimized/hero-night-closed.webp",
+        "bytes": 242720,
+        "sha256": "5615cef4569596060c311993c6160200701f65e4230e867a4e944af78325e63e"
+      }
+    ],
+    "ssim_db": 17.1,
+    "ssim_score": 0.9805015540024196
+  },
+  {
+    "path": "src/assets/mascot-remote.png",
+    "bytes": 1321625,
+    "references": [
+      "src/ThemePull.tsx"
+    ],
+    "hash": "d26d90076b8a88a2787f235812958919bd419947679ec268a54c3ec71f6916b6",
+    "dimensions": [
+      1448,
+      1086
+    ],
+    "color_type": 6,
+    "key": "remote",
+    "output": "src/assets/optimized/mascot-remote.webp",
+    "width": 1448,
+    "height": 1086,
+    "lossless": true,
+    "variants": [
+      {
+        "width": 256,
+        "file": "src/assets/optimized/mascot-remote-256.webp",
+        "bytes": 41798,
+        "sha256": "51974c45d416d3a8398da7931a63f710e4d05b8f3f95136798339ea4a77777cd"
+      },
+      {
+        "width": 512,
+        "file": "src/assets/optimized/mascot-remote-512.webp",
+        "bytes": 130906,
+        "sha256": "debc1fd3a52eb608bcf009956bfc3003445e01229e5bc0ef16922c16d7005975"
+      },
+      {
+        "width": 1448,
+        "file": "src/assets/optimized/mascot-remote.webp",
+        "bytes": 842640,
+        "sha256": "1825d006d5b6d2a02b5408ffb087bf921e34dd8a5a938d82663c0a3b568ef388"
+      }
+    ],
+    "ssim_db": 99.0,
+    "ssim_score": 1.0
+  },
+  {
+    "path": "public/images/passblinds-logo-white.png",
+    "bytes": 300280,
+    "references": [
+      "src/theme.css",
+      "src/SiteHeader.tsx"
+    ],
+    "hash": "d6da8fd066d0d29d65e2b0210f006e3cf2beb6bd25a61dfac2fd4e2f35a8f5e6",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "color_type": 6,
+    "key": "passblinds-logo-white",
+    "output": "public/images/passblinds-logo-white.webp",
+    "width": 1774,
+    "height": 887,
+    "lossless": true,
+    "variants": [
+      {
+        "width": 400,
+        "file": "public/images/passblinds-logo-white-400.webp",
+        "bytes": 29724,
+        "sha256": "d3354e6f361f6936bf7dfdcee59428a8c8b676225d46a437ca84e868632c5d11"
+      },
+      {
+        "width": 800,
+        "file": "public/images/passblinds-logo-white-800.webp",
+        "bytes": 78052,
+        "sha256": "de0d62ab1254a8708efeb5ed0f330503446c2c350072aa9d386b5a38101ee12f"
+      },
+      {
+        "width": 1774,
+        "file": "public/images/passblinds-logo-white.webp",
+        "bytes": 144542,
+        "sha256": "faa1403e62924e6bd15b12c7f7662fbb497193eaa499b1ff74feaa21ebbcd3e6"
+      }
+    ],
+    "ssim_db": 99.0,
+    "ssim_score": 1.0
+  },
+  {
+    "path": "public/images/passblinds-logo.png",
+    "bytes": 797889,
+    "references": [
+      "src/SiteHeader.tsx"
+    ],
+    "hash": "95aaa608ab93e8fdeb2207495a9d928526f8bb3f3f932ed969e95cd9b00c8dd7",
+    "dimensions": [
+      1774,
+      887
+    ],
+    "color_type": 6,
+    "key": "passblinds-logo",
+    "output": "public/images/passblinds-logo.webp",
+    "width": 1774,
+    "height": 887,
+    "lossless": true,
+    "variants": [
+      {
+        "width": 400,
+        "file": "public/images/passblinds-logo-400.webp",
+        "bytes": 58290,
+        "sha256": "1bf25af001d5ff2e361456d054de04f972ae88610b3e9c93c18395e2b903e9a9"
+      },
+      {
+        "width": 800,
+        "file": "public/images/passblinds-logo-800.webp",
+        "bytes": 177420,
+        "sha256": "8c471d3ce01ae76b275d4e484dc3cc0ed62b4582f25fbc419eabf34f280c4626"
+      },
+      {
+        "width": 1774,
+        "file": "public/images/passblinds-logo.webp",
+        "bytes": 488772,
+        "sha256": "c016c1eaf09503e6531acd81389ff9bd003d88150bb67e66c74fa7e55657483f"
+      }
+    ],
+    "ssim_db": 99.0,
+    "ssim_score": 1.0
+  },
+  {
+    "path": "public/images/motorization/lohas-motor-rail.jpg",
+    "bytes": 309528,
+    "references": [
+      "src/MotorizationSection.tsx"
+    ],
+    "hash": "1b7f9435e9bdc654493564f88b57cb172cef93b5de8282ad9b8e71d38552b698",
+    "key": "lohas-motor-rail",
+    "output": "public/images/motorization/lohas-motor-rail.jpg",
+    "width": 1600,
+    "height": 1968,
+    "lossless": true,
+    "variants": [
+      {
+        "width": 480,
+        "file": "public/images/motorization/lohas-motor-rail-480.webp",
+        "bytes": 51792,
+        "sha256": "9b6c643a692528ecae75b27394ccffd77bbeb1632c70c0aca88d7f22c015bd9f"
+      },
+      {
+        "width": 960,
+        "file": "public/images/motorization/lohas-motor-rail-960.webp",
+        "bytes": 178430,
+        "sha256": "752f85d351a22e9ecf1730cf4943564e4a93e8f880e2bd56b24f4173a4be60b4"
+      },
+      {
+        "width": 1600,
+        "file": "public/images/motorization/lohas-motor-rail.jpg",
+        "bytes": 309528,
+        "sha256": "1b7f9435e9bdc654493564f88b57cb172cef93b5de8282ad9b8e71d38552b698"
+      }
+    ]
+  },
+  {
+    "path": "public/images/motorization/roller-motor-system.jpg",
+    "bytes": 352670,
+    "references": [
+      "src/MotorizationSection.tsx"
+    ],
+    "hash": "d1799d3574d1c09b9e5d3f1f1a8719893353cef1a387e0dfe1d4663dee087ffc",
+    "key": "roller-motor-system",
+    "output": "public/images/motorization/roller-motor-system.jpg",
+    "width": 1600,
+    "height": 1968,
+    "lossless": true,
+    "variants": [
+      {
+        "width": 480,
+        "file": "public/images/motorization/roller-motor-system-480.webp",
+        "bytes": 77548,
+        "sha256": "83a91aa12b6a8bbfe6bf82bdd8f92d4f8f94dc758ae0fa33499e88ed4dadaa45"
+      },
+      {
+        "width": 960,
+        "file": "public/images/motorization/roller-motor-system-960.webp",
+        "bytes": 273822,
+        "sha256": "0e8d6c49fd9819e513ba7c1450ef429158c59f43e5af5b8ca935b7e402805ddd"
+      },
+      {
+        "width": 1600,
+        "file": "public/images/motorization/roller-motor-system.jpg",
+        "bytes": 352670,
+        "sha256": "d1799d3574d1c09b9e5d3f1f1a8719893353cef1a387e0dfe1d4663dee087ffc"
+      }
+    ]
+  },
+  {
+    "path": "public/images/motorization/zebra-motor-system.jpg",
+    "bytes": 361636,
+    "references": [
+      "src/MotorizationSection.tsx"
+    ],
+    "hash": "1ae90884c3f783a547f28158028f43e152f2403e8b07fd010962b572b8bb2020",
+    "key": "zebra-motor-system",
+    "output": "public/images/motorization/zebra-motor-system.jpg",
+    "width": 1600,
+    "height": 1968,
+    "lossless": true,
+    "variants": [
+      {
+        "width": 480,
+        "file": "public/images/motorization/zebra-motor-system-480.webp",
+        "bytes": 76168,
+        "sha256": "32a0a6b953a5962302b42e970d109ba8703c9ce41d0582acb08603f5e1db002e"
+      },
+      {
+        "width": 960,
+        "file": "public/images/motorization/zebra-motor-system-960.webp",
+        "bytes": 264308,
+        "sha256": "fe1df2213a789f3007105ca8749a4ffd4b6eb8dfeaa33a8bdeefd849281b8d5a"
+      },
+      {
+        "width": 1600,
+        "file": "public/images/motorization/zebra-motor-system.jpg",
+        "bytes": 361636,
+        "sha256": "1ae90884c3f783a547f28158028f43e152f2403e8b07fd010962b572b8bb2020"
+      }
+    ]
+  }
+]

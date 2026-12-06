@@ -1,0 +1,1029 @@
+{
+  "environment": "Local cached Docker tooling only; no WordPress code is served or executed",
+  "apache": "2.4.65",
+  "php": "8.3.28",
+  "network": "none; HTTP requests run inside the container against loopback only",
+  "production_verified": false,
+  "tests": 8,
+  "passed": 8,
+  "failed": 0,
+  "responses": [
+    {
+      "method": "GET",
+      "path": "/",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 42526,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-cache, must-revalidate",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 42526,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-cache, must-revalidate",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/catalog",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 7504,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-cache, must-revalidate",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/catalog?page=3",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 7504,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-cache, must-revalidate",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/catalog",
+      "host": "passblinds.com",
+      "secure": false,
+      "status": 301,
+      "bodyBytes": 238,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/catalog",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "host": "www.passblinds.com",
+      "secure": true,
+      "status": 301,
+      "bodyBytes": 231,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 301,
+      "bodyBytes": 238,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/catalog",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/catalog/index.html",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 301,
+      "bodyBytes": 238,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/catalog",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/index.html",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 301,
+      "bodyBytes": 231,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/unknown",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 404,
+      "bodyBytes": 789,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "x-robots-tag": "noindex, follow",
+        "cache-control": "no-store",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/unknown/deep",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 404,
+      "bodyBytes": 789,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "x-robots-tag": "noindex, follow",
+        "cache-control": "no-store",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/assets/missing.js",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 404,
+      "bodyBytes": 789,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "x-robots-tag": "noindex, follow",
+        "cache-control": "no-store",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/missing",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 404,
+      "bodyBytes": 789,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "x-robots-tag": "noindex, follow",
+        "cache-control": "no-store",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/wp-login.php",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 404,
+      "bodyBytes": 789,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "x-robots-tag": "noindex, follow",
+        "cache-control": "no-store",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/404.html",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 404,
+      "bodyBytes": 789,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "x-robots-tag": "noindex, follow",
+        "cache-control": "no-store",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/api/quote.php",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 405,
+      "bodyBytes": 31,
+      "headers": {
+        "x-content-type-options": "nosniff, nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-store",
+        "allow": "POST",
+        "content-type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/.env",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 403,
+      "bodyBytes": 199,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/server/mail-config.php",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 403,
+      "bodyBytes": 199,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/vendor/autoload.php",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 403,
+      "bodyBytes": 199,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/migration/redirect-map.csv",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 403,
+      "bodyBytes": 199,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index.js.map",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 403,
+      "bodyBytes": 199,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/.vite/manifest.json",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 403,
+      "bodyBytes": 199,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/assets/index-C8Qw-6_B.js",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 250198,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "public, max-age=31536000, immutable",
+        "content-type": "text/javascript"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/fonts/manrope-v23-5.woff2",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 24532,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "public, max-age=86400",
+        "content-type": "font/woff2"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/images/passblinds-logo.webp",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 488772,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "public, max-age=86400",
+        "content-type": "image/webp"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/sitemap.xml",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 213,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "public, max-age=3600",
+        "content-type": "application/xml"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 8971,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "content-encoding": "gzip",
+        "cache-control": "no-cache, must-revalidate",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/passblinds-catalog.pdf",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 206,
+      "bodyBytes": 100,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "public, max-age=86400",
+        "content-range": "bytes 0-99/15274090",
+        "content-type": "application/pdf"
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/api/quote.php",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 405,
+      "bodyBytes": 0,
+      "headers": {
+        "x-content-type-options": "nosniff, nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-store",
+        "allow": "POST",
+        "content-type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "method": "PUT",
+      "path": "/api/quote.php",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 405,
+      "bodyBytes": 31,
+      "headers": {
+        "x-content-type-options": "nosniff, nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-store",
+        "allow": "POST",
+        "content-type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/quote.php",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 405,
+      "bodyBytes": 31,
+      "headers": {
+        "x-content-type-options": "nosniff, nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-store",
+        "allow": "POST",
+        "content-type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/quote.php",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 415,
+      "bodyBytes": 31,
+      "headers": {
+        "x-content-type-options": "nosniff, nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-store",
+        "allow": "POST",
+        "content-type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/quote.php",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 400,
+      "bodyBytes": 37,
+      "headers": {
+        "x-content-type-options": "nosniff, nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-store",
+        "allow": "POST",
+        "content-type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/quote.php",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 403,
+      "bodyBytes": 31,
+      "headers": {
+        "x-content-type-options": "nosniff, nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-store",
+        "allow": "POST",
+        "content-type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/quote.php",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 413,
+      "bodyBytes": 33,
+      "headers": {
+        "x-content-type-options": "nosniff, nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-store",
+        "allow": "POST",
+        "content-type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "method": "POST",
+      "path": "/api/quote.php",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 400,
+      "bodyBytes": 70,
+      "headers": {
+        "x-content-type-options": "nosniff, nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-store",
+        "allow": "POST",
+        "content-type": "application/json; charset=utf-8"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/index.html",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 301,
+      "bodyBytes": 231,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 0,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-cache, must-revalidate",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/index.html",
+      "host": "passblinds.com",
+      "secure": false,
+      "status": 301,
+      "bodyBytes": 231,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 0,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-cache, must-revalidate",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/index.html",
+      "host": "www.passblinds.com",
+      "secure": true,
+      "status": 301,
+      "bodyBytes": 231,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 0,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-cache, must-revalidate",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/index.html?utm_source=legacy",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 301,
+      "bodyBytes": 249,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/?utm_source=legacy",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/?utm_source=legacy",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 0,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-cache, must-revalidate",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/index.html?utm_source=legacy",
+      "host": "passblinds.com",
+      "secure": false,
+      "status": 301,
+      "bodyBytes": 249,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/?utm_source=legacy",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/?utm_source=legacy",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 0,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-cache, must-revalidate",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/index.html?utm_source=legacy",
+      "host": "www.passblinds.com",
+      "secure": true,
+      "status": 301,
+      "bodyBytes": 249,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/?utm_source=legacy",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/?utm_source=legacy",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 0,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "no-cache, must-revalidate",
+        "content-type": "text/html"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/assets/ourproducts/catalog.pdf",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 301,
+      "bodyBytes": 253,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/passblinds-catalog.pdf",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/passblinds-catalog.pdf",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 0,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "public, max-age=86400",
+        "content-type": "application/pdf"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/assets/ourproducts/catalog.pdf",
+      "host": "passblinds.com",
+      "secure": false,
+      "status": 301,
+      "bodyBytes": 253,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/passblinds-catalog.pdf",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/passblinds-catalog.pdf",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 0,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "public, max-age=86400",
+        "content-type": "application/pdf"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/assets/ourproducts/catalog.pdf",
+      "host": "www.passblinds.com",
+      "secure": true,
+      "status": 301,
+      "bodyBytes": 253,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/passblinds-catalog.pdf",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/passblinds-catalog.pdf",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 0,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "public, max-age=86400",
+        "content-type": "application/pdf"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/assets/ourproducts/catalog.pdf?v=20260420",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 301,
+      "bodyBytes": 264,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/passblinds-catalog.pdf?v=20260420",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/passblinds-catalog.pdf?v=20260420",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 0,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "public, max-age=86400",
+        "content-type": "application/pdf"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/assets/ourproducts/catalog.pdf?v=20260420",
+      "host": "passblinds.com",
+      "secure": false,
+      "status": 301,
+      "bodyBytes": 264,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/passblinds-catalog.pdf?v=20260420",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/passblinds-catalog.pdf?v=20260420",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 0,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "public, max-age=86400",
+        "content-type": "application/pdf"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/assets/ourproducts/catalog.pdf?v=20260420",
+      "host": "www.passblinds.com",
+      "secure": true,
+      "status": 301,
+      "bodyBytes": 264,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "location": "https://passblinds.com/passblinds-catalog.pdf?v=20260420",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "HEAD",
+      "path": "/passblinds-catalog.pdf?v=20260420",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 200,
+      "bodyBytes": 0,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "public, max-age=86400",
+        "content-type": "application/pdf"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/thank-you.html",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 404,
+      "bodyBytes": 315,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "content-type": "text/html; charset=iso-8859-1"
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/passblinds-catalog.pdf?v=20260420",
+      "host": "passblinds.com",
+      "secure": true,
+      "status": 206,
+      "bodyBytes": 100,
+      "headers": {
+        "x-content-type-options": "nosniff",
+        "x-frame-options": "DENY",
+        "referrer-policy": "strict-origin-when-cross-origin",
+        "permissions-policy": "camera=(), microphone=(), geolocation=(), fullscreen=(self)",
+        "cache-control": "public, max-age=86400",
+        "content-range": "bytes 0-99/15274090",
+        "content-type": "application/pdf"
+      }
+    }
+  ],
+  "regressions": {
+    "quote_client": 42,
+    "quote_php_checks": 126,
+    "dev_security": 10,
+    "performance_and_cache": 12,
+    "production_security": 4,
+    "seo": 9,
+    "legacy_mapping": 3,
+    "catalog_dev_http_and_cache": 2,
+    "apache_http": 8,
+    "php_syntax_files": 10,
+    "lint_errors": 0,
+    "reproducible_build_files": 81
+  }
+}

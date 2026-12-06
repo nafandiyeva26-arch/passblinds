@@ -1,0 +1,10 @@
+legacy_path,target_path,status,verified,source,notes
+/index.html,/,301,true,legacy-inventory.json GET /index.html 200,Identical legacy home HTML; one-hop canonical homepage
+/assets/ourproducts/catalog.pdf,/passblinds-catalog.pdf,301,true,legacy-inventory.json GET catalog 200 and matching SHA-256,Exact same PDF bytes; preserve query strings and inherited PDF fragments
+/#products,/#collection,,true,legacy-inventory.json verified homepage fragment,Client fragment compatibility only; HTTP does not receive fragments
+/#clinox-about,/#approach,,true,legacy-inventory.json verified homepage fragment,Client fragment compatibility only; HTTP does not receive fragments
+/#clinox-why-choose,/#approach,,true,legacy-inventory.json verified homepage fragment,Client fragment compatibility only; HTTP does not receive fragments
+/#clinox-catalog-anchor,/#catalog,,true,legacy-inventory.json verified homepage fragment,Client fragment compatibility only; HTTP does not receive fragments
+/#clinox-contact,/#contact,,true,legacy-inventory.json verified homepage fragment,Client fragment compatibility only; HTTP does not receive fragments
+/#clinox-testimonial-2,,,true,legacy-inventory.json verified homepage fragment,Unmapped: no equivalent reviews section; do not fabricate reviews
+/thank-you.html,,404,true,legacy-inventory.json GET /thank-you.html 200,Unmapped: no standalone confirmation page; never imply a quote was received

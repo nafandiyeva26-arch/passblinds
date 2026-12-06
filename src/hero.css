@@ -1,7 +1,7 @@
 .hero {
   background:
     linear-gradient(90deg, rgba(31, 24, 17, .48) 0%, rgba(31, 24, 17, .3) 31%, rgba(31, 24, 17, .1) 45%, transparent 57%),
-    url('./new hero2.png') 51% center / cover no-repeat;
+    url('./assets/optimized/new-hero2.webp') 51% center / cover no-repeat;
   color: #fff;
 }
 
@@ -124,7 +124,7 @@
     background-position: 42% center;
     background-image:
       linear-gradient(180deg, rgba(25, 22, 18, .38) 0%, rgba(25, 22, 18, .2) 46%, rgba(25, 22, 18, .04) 70%, rgba(25, 22, 18, .34) 100%),
-      url('./new hero2.png');
+      url('./assets/optimized/new-hero2.webp');
   }
 
   .hero-copy {

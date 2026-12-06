@@ -90,7 +90,7 @@ html[data-theme='night'] .product-details__close { background:#26323c; border-co
 html[data-theme='night'] .product-details__content>p,html[data-theme='night'] .product-details li { color:#b9c3cf; }
 html[data-theme='night'] .product-details__catalog-links a { border-color:#46515b; }
 html[data-theme='night'] .lower-footer { background:#10171e; }
-html[data-theme='night'] .brand-logo:not(.brand-logo--white) img { content:url('/images/passblinds-logo-white.png'); }
+html[data-theme='night'] .brand-logo:not(.brand-logo--white) img { content:url('/images/passblinds-logo-white-400.webp'); }
 html[data-theme='night'] .floating-whatsapp,html[data-theme='night'] .floating-whatsapp__tooltip { background:#26323c; color:#d5e5f1; }
 @media(max-width:780px) {
   .theme-pull--floating { right:max(12px,env(safe-area-inset-right)); bottom:calc(12px + env(safe-area-inset-bottom)); width:82px; }

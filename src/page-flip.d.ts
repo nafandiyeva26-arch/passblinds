@@ -11,6 +11,10 @@ declare module 'page-flip' {
     on(event: 'flip', callback: (event: { data: number; object: PageFlip }) => void): void;
     loadFromHTML(pages: NodeListOf<HTMLElement>): void;
     getCurrentPageIndex(): number;
+    getPageCount(): number;
+    getOrientation(): 'portrait' | 'landscape';
+    turnToPage(page: number): void;
+    getSettings(): { minWidth: number };
     getState(): 'read' | 'flipping' | 'user_fold' | 'fold_corner';
     update(): void;
     flipPrev(corner: 'top' | 'bottom'): void;

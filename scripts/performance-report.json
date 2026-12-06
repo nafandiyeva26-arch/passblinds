@@ -1,0 +1,42 @@
+{
+  "before": {
+    "productionBytes": 55486230,
+    "fileCount": 34,
+    "homepageJavaScriptBytes": 303234,
+    "homepageJavaScriptGzipBytes": 91983,
+    "productionImageBytes": 38098593,
+    "totalJavaScriptBytes": 2005191
+  },
+  "after": {
+    "productionBytes": 30608535,
+    "fileCount": 76,
+    "homepageJavaScriptBytes": 249508,
+    "homepageJavaScriptGzipBytes": 78149,
+    "productionImageBytes": 13118550,
+    "totalJavaScriptBytes": 2011235
+  },
+  "pdf": {
+    "bytes": 15274090,
+    "pages": 65,
+    "sha256": "74c48de28525f7cdaf90ec6890a6ca2fbc8391ce05a2e4390868b57e85b585cb",
+    "decision": "Retained byte-for-byte; mostly raster pages, no safe lossless rewrite tool available locally."
+  },
+  "quality": {
+    "opaquePhotoEncoding": "WebP quality 92, sharp YUV, method 6",
+    "transparency": "Lossless exact ARGB encoding at full resolution; native dimensions retained",
+    "browserVisualVerification": "Unavailable: browser host unavailable and native permissions not granted",
+    "losslessPixelComparisonsPassed": 5,
+    "ssimMinimumScore": 0.9799552797263484
+  },
+  "catalog": {
+    "retainedPages": 10,
+    "concurrentRenderJobs": 2,
+    "measurement": "Unit-tested resource/concurrency bounds, not a browser heap measurement"
+  },
+  "metricsLimit": "No measured LCP, CLS, FCP, TBT, browser heap, or real network timing; byte counts are measured local files.",
+  "reproducibility": {
+    "identicalFiles": 76,
+    "staleArtifactRemoved": true,
+    "result": "All output file SHA-256 hashes identical across repeated clean builds"
+  }
+}
