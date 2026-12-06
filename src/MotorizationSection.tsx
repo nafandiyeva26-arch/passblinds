@@ -38,7 +38,7 @@ export function MotorizationSection() {
     <div className="motorization__grid">
       {systems.map((system) => <article key={system.page}>
         <a className="motorization-card" href={`/catalog?page=${system.page}`} target="_self" aria-label={`View ${system.title} in the catalog, page ${system.page}`}>
-          <div className="motorization-card__image"><img src={system.image} alt={system.alt} loading="lazy" width="1600" height="1968" /></div>
+          <div className="motorization-card__image"><img src={system.image} srcSet={`${system.image.replace('.jpg', '-480.webp')} 480w, ${system.image.replace('.jpg', '-960.webp')} 960w, ${system.image} 1600w`} sizes="(max-width: 780px) 80vw, 30vw" decoding="async" alt={system.alt} loading="lazy" width="1600" height="1968" /></div>
           <div className="motorization-card__content">
             <p className="motorization-card__source">FROM THE CATALOG <span>PAGE {String(system.page).padStart(2, '0')}</span></p>
             <h3>{system.title}</h3>

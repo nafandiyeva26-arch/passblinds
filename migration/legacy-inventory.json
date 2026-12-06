@@ -1,0 +1,154 @@
+{
+  "checked_at_utc": "2026-12-03T20:07:21.011374+00:00",
+  "authorized_origin": "https://passblinds.com",
+  "requests": [
+    {
+      "url": "https://passblinds.com/",
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/html; charset=UTF-8",
+      "bytes": 138432,
+      "sha256": "6f42d3e5d2dc63316f52787b88101cf5d254f3cf93a3e7da5fbdd614adb40cf1",
+      "source": "public navigation and sitemap"
+    },
+    {
+      "url": "https://passblinds.com/robots.txt",
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/plain",
+      "bytes": 68,
+      "sha256": "f2d0301c30f4696fb2930d558d06ad47497d79180148d740ce9326ba2141781e",
+      "source": "public discovery"
+    },
+    {
+      "url": "https://passblinds.com/sitemap.xml",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/xml",
+      "bytes": 265,
+      "sha256": "25517d61d42cb53212c7ae6e011e966ba0527800b5dcedc714eb496eeb3125a8",
+      "source": "robots.txt"
+    },
+    {
+      "url": "https://passblinds.com/index.html",
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 138432,
+      "sha256": "6f42d3e5d2dc63316f52787b88101cf5d254f3cf93a3e7da5fbdd614adb40cf1",
+      "source": "homepage navigation"
+    },
+    {
+      "url": "https://passblinds.com/assets/ourproducts/catalog.pdf",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/pdf",
+      "bytes": 15274090,
+      "sha256": "74c48de28525f7cdaf90ec6890a6ca2fbc8391ce05a2e4390868b57e85b585cb",
+      "source": "homepage catalog links"
+    },
+    {
+      "url": "https://passblinds.com/wp-sitemap.xml",
+      "method": "GET",
+      "status": 404,
+      "content_type": "text/html",
+      "final_url": "https://passblinds.com/wp-sitemap.xml",
+      "source": "WordPress core sitemap discovery candidate; not an assumed historical page"
+    },
+    {
+      "url": "https://passblinds.com/sitemap_index.xml",
+      "method": "GET",
+      "status": 404,
+      "content_type": "text/html",
+      "final_url": "https://passblinds.com/sitemap_index.xml",
+      "source": "WordPress SEO sitemap discovery candidate; not an assumed historical page"
+    },
+    {
+      "url": "https://passblinds.com/assets/ourproducts/catalog.pdf?v=20260420",
+      "method": "HEAD",
+      "status": 200,
+      "content_type": "application/pdf",
+      "final_url": "https://passblinds.com/assets/ourproducts/catalog.pdf?v=20260420",
+      "source": "literal PDF URL in homepage inline JavaScript"
+    },
+    {
+      "url": "https://passblinds.com/assets/js/script.js?v=20260501",
+      "method": "GET",
+      "status": 200,
+      "content_type": "application/x-javascript",
+      "final_url": "https://passblinds.com/assets/js/script.js?v=20260501",
+      "source": "homepage same-domain script; checked for additional navigation"
+    },
+    {
+      "url": "https://passblinds.com/thank-you.html",
+      "method": "GET",
+      "status": 200,
+      "content_type": "text/html",
+      "bytes": 4506,
+      "sha256": "d26d5003d7660718a9f2e0c3b05c39c8688788c37430398050822d6eb0c2de5a",
+      "source": "redirect destination in the homepage-linked assets/js/script.js"
+    }
+  ],
+  "navigation_fragments": [
+    {
+      "url": "https://passblinds.com/#clinox-about",
+      "page_status": 200,
+      "fragment_present": true,
+      "note": "Fragments are not transmitted in HTTP requests; status is for the containing page/PDF"
+    },
+    {
+      "url": "https://passblinds.com/#clinox-catalog-anchor",
+      "page_status": 200,
+      "fragment_present": true,
+      "note": "Fragments are not transmitted in HTTP requests; status is for the containing page/PDF"
+    },
+    {
+      "url": "https://passblinds.com/#clinox-contact",
+      "page_status": 200,
+      "fragment_present": true,
+      "note": "Fragments are not transmitted in HTTP requests; status is for the containing page/PDF"
+    },
+    {
+      "url": "https://passblinds.com/#clinox-testimonial-2",
+      "page_status": 200,
+      "fragment_present": true,
+      "note": "Fragments are not transmitted in HTTP requests; status is for the containing page/PDF"
+    },
+    {
+      "url": "https://passblinds.com/#clinox-why-choose",
+      "page_status": 200,
+      "fragment_present": true,
+      "note": "Fragments are not transmitted in HTTP requests; status is for the containing page/PDF"
+    },
+    {
+      "url": "https://passblinds.com/#products",
+      "page_status": 200,
+      "fragment_present": true,
+      "note": "Fragments are not transmitted in HTTP requests; status is for the containing page/PDF"
+    },
+    {
+      "url": "https://passblinds.com/assets/ourproducts/catalog.pdf#page=2&view=FitH",
+      "page_status": 200,
+      "note": "PDF viewer open parameters; not an HTML element ID; containing PDF verified HTTP 200"
+    }
+  ],
+  "all_same_origin_navigation": [
+    "https://passblinds.com/#clinox-about",
+    "https://passblinds.com/#clinox-catalog-anchor",
+    "https://passblinds.com/#clinox-contact",
+    "https://passblinds.com/#clinox-testimonial-2",
+    "https://passblinds.com/#clinox-why-choose",
+    "https://passblinds.com/#products",
+    "https://passblinds.com/assets/ourproducts/catalog.pdf",
+    "https://passblinds.com/assets/ourproducts/catalog.pdf#page=2&view=FitH",
+    "https://passblinds.com/index.html"
+  ],
+  "catalog_matches_project": true,
+  "limitations": [
+    "The public sitemap contains only the homepage. No separate product pages were linked by the inspected navigation.",
+    "Public responses do not establish that the current live implementation is WordPress.",
+    "Historical/unlinked URLs require the previous WordPress published permalink export and Google Search Console indexed-page/performance/link reports.",
+    "HTTP redirects cannot distinguish URL fragments; equivalent legacy section anchors require client-side compatibility.",
+    "A thank-you page is linked by the form JavaScript; the new app has no equivalent standalone success page. It will remain unmapped/404 to avoid implying a submitted quote."
+  ]
+}

@@ -1,0 +1,98 @@
+# Intended for Apache 2.4 / LiteSpeed; verify target-server support. Deploy dist only.
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+DirectorySlash Off
+ErrorDocument 404 /404.html
+
+RewriteEngine On
+# Process the physical catalog directory without mod_dir adding a slash first.
+RewriteOptions AllowNoSlash
+# Block private files even if an operator accidentally uploads extra directories.
+RewriteRule (^|/)\.(?!well-known(?:/|$)) - [F,END,NC]
+RewriteRule ^(?:server|vendor|runtime|tests|scripts|migration|node_modules)(?:/|$) - [F,END,NC]
+RewriteRule \.(?:log|sql|bak|backup|old|orig|ini|ya?ml|map)$ - [F,END,NC]
+RewriteRule ^(?:composer\.(?:json|lock)|package(?:-lock)?\.json|README(?:\..*)?)$ - [F,END,NC]
+
+# Verified public legacy URLs; evidence and decisions are in migration/redirect-map.csv.
+# Fixed absolute destinations also collapse HTTP/www legacy requests into one hop.
+RewriteCond %{THE_REQUEST} \s/+index\.html(?:[?\s]) [NC]
+RewriteRule ^index\.html$ https://passblinds.com/ [R=301,L,NE]
+RewriteRule ^assets/ourproducts/catalog\.pdf$ https://passblinds.com/passblinds-catalog.pdf [R=301,L,NE]
+RewriteCond %{THE_REQUEST} \s/+catalog/(?:index\.html)?(?:[?\s]) [NC]
+RewriteRule ^catalog/(?:index\.html)?$ https://passblinds.com/catalog [R=301,L,NE]
+
+# Fixed canonical authority; never trust a client-supplied forwarded-proto header.
+RewriteCond %{HTTP_HOST} !^passblinds\.com$ [NC,OR]
+RewriteCond %{HTTPS} !=on
+RewriteRule ^ https://passblinds.com%{REQUEST_URI} [R=301,L,NE]
+
+# API must never fall back to HTML. Other PHP/PATH_INFO requests are not app routes.
+RewriteRule ^api/quote\.php$ - [END]
+RewriteRule ^api(?:/|$) - [R=404,END]
+RewriteRule \.(?:php[0-9]?|phtml|phar)(?:/|$) - [R=404,END,NC]
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteRule ^404\.html$ - [R=404,END]
+RewriteRule ^catalog$ catalog/index.html [END]
+
+# Preserve existing static files; do not serve directory listings or blanket SPA fallbacks.
+RewriteCond %{REQUEST_FILENAME} -f
+RewriteRule ^ - [END]
+RewriteRule ^$ index.html [END]
+RewriteRule ^ - [R=404,END]
+
+<IfModule mod_mime.c>
+  AddType text/javascript .js .mjs
+  AddType text/css .css
+  AddType application/json .json
+  AddType application/xml .xml
+  AddType application/pdf .pdf
+  AddType application/wasm .wasm
+  AddType font/woff2 .woff2
+  AddType image/webp .webp
+  AddType image/svg+xml .svg
+</IfModule>
+
+<IfModule mod_headers.c>
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set X-Frame-Options "DENY"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), fullscreen=(self)"
+  # CSP-BEGIN (build generates exact hashes for the inline theme and JSON-LD scripts)
+  Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; worker-src 'self' blob:; frame-src 'self' blob:"
+  # CSP-END
+  <FilesMatch "\.(?:html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+  <FilesMatch "\.(?:js|mjs|css|webp|png|jpe?g|svg|woff2|pdf)$">
+    Header set Cache-Control "public, max-age=86400"
+  </FilesMatch>
+  <FilesMatch "-[A-Za-z0-9_-]{8}\.(?:js|mjs|css|webp|png|jpe?g|svg|woff2)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "^(?:robots\.txt|sitemap\.xml)$">
+    Header set Cache-Control "public, max-age=3600"
+  </FilesMatch>
+  <Files "quote.php">
+    Header unset Cache-Control
+    Header always set Cache-Control "no-store"
+  </Files>
+  <Files "404.html">
+    Header unset Cache-Control
+    Header always set X-Robots-Tag "noindex, follow"
+    Header always set Cache-Control "no-store"
+  </Files>
+  # Enable HSTS only after production HTTPS and all affected hosts are verified.
+</IfModule>
+
+# Do not compress PDFs: leave native byte ranges/Content-Range/206 responses intact.
+<IfModule mod_setenvif.c>
+  SetEnvIfNoCase Request_URI "\.pdf$" no-gzip=1 no-brotli=1
+</IfModule>
+<IfModule mod_brotli.c>
+  AddOutputFilterByType BROTLI_COMPRESS text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+<IfModule !mod_brotli.c>
+  <IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json application/xml image/svg+xml
+  </IfModule>
+</IfModule>

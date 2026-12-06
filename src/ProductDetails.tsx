@@ -50,7 +50,7 @@ export function ProductDetails({ product, onClose, onRequestQuote }: { product: 
     <dialog ref={dialogRef} className={`product-details${isClosing ? ' is-closing' : ''}`} aria-labelledby="product-details-title" onCancel={(event) => { event.preventDefault(); requestClose(); }} onClose={() => { if (!closing.current) onClose(); }} onClick={(event) => { if (event.target === event.currentTarget) requestClose(); }} onAnimationEnd={(event) => { if (event.target === event.currentTarget && event.animationName === 'product-details-exit') finishClose(); }}>
       <div className="product-details__layout">
         <button className="product-details__close" type="button" onClick={() => requestClose()} disabled={isClosing} aria-label="Close product details" autoFocus><X size={22} /></button>
-        <img className="product-details__image" src={product.image} alt={product.imageAlt} />
+        <img className="product-details__image" src={product.image} srcSet={product.imageSrcSet} sizes="(max-width: 780px) 90vw, 50vw" decoding="async" width="1122" height="1402" alt={product.imageAlt} />
         <div className="product-details__content">
           <p className="eyebrow">THE COLLECTION</p>
           <h2 id="product-details-title">{product.title}</h2>

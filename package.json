@@ -5,10 +5,23 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build",
+    "build": "tsc -b && vite build && node scripts/prerender.mjs",
     "preview": "vite preview",
     "lint": "eslint .",
-    "format": "prettier --write ."
+    "format": "prettier --write .",
+    "test:quote:client": "node --experimental-strip-types --test tests/quote-client.test.mjs",
+    "test:quote:php": "php tests/quote-backend.php",
+    "test:quote": "npm run test:quote:client && npm run test:quote:php",
+    "test:security": "node --test tests/dev-security.test.mjs",
+    "test:security:build": "node --test tests/production-security.test.mjs",
+    "test:performance": "node --experimental-strip-types --test tests/catalog-cache.test.mjs tests/performance.test.mjs",
+    "test:seo": "node --test tests/seo-routing.test.mjs",
+    "test:routing": "node --test tests/apache-routing.test.mjs",
+    "test:catalog:dev": "node --test tests/catalog-dev.test.mjs",
+    "test:legacy": "node --experimental-strip-types --test tests/legacy-migration.test.mjs",
+    "test:browser": "PASSBLINDS_KEEP_APACHE_FOR_BROWSER=1 npm run test:routing && node tests/browser-phase6.mjs",
+    "package:deployment": "npm run build && python3 scripts/package-deployment.py",
+    "test:deployment": "python3 tests/deployment-package.py"
   },
   "dependencies": {
     "lucide-react": "^0.468.0",

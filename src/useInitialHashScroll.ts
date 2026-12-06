@@ -1,13 +1,19 @@
 import { useLayoutEffect } from 'react';
+import { legacyFragments } from './legacyFragments';
 
 export function useInitialHashScroll() {
   useLayoutEffect(() => {
     let stopTracking = () => {};
     const alignSection = () => {
       stopTracking();
-      const hash = window.location.hash;
+      let hash = window.location.hash;
       let id: string;
       try { id = decodeURIComponent(hash.slice(1)); } catch { return; }
+      if (Object.hasOwn(legacyFragments, id)) {
+        id = legacyFragments[id];
+        hash = '#' + id;
+        window.history.replaceState(window.history.state, '', hash);
+      }
       const target = id ? document.getElementById(id) : null;
       if (!target) return;
 

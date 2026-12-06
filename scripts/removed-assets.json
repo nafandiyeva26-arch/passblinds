@@ -1,0 +1,182 @@
+[
+  {
+    "file": "src/category-blackout-shades.png",
+    "bytes": 2413229,
+    "sha256": "b6df7a4e37889d59f3a5d6cd472b3d2c3e069c56c32dd174330bde2af9bed28d",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/category-roman-shades.png",
+    "bytes": 2609210,
+    "sha256": "048febb1cbc384bb401a803d31357ef28623c3051bee3e6a2846b75c8d2d8604",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/product-wood-aluminum-blinds.png",
+    "bytes": 2145310,
+    "sha256": "17c334e408991b717876b532d050c90f982d8bdc3706bba76976b3b96e39387b",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/passblinds logo.jpg",
+    "bytes": 37797,
+    "sha256": "529498da0f5165a177d2e1e6f0011b88000c5a72f02b8f952ce34b2b37a74da0",
+    "reason": "No runtime imports, CSS URLs or dynamic path references"
+  },
+  {
+    "file": "src/motorization-lifestyle.png",
+    "bytes": 2258159,
+    "sha256": "edc5872d18ecb42ff80eef57711e386ed629873e9c57be5370ff01c045c5d273",
+    "reason": "No runtime imports, CSS URLs or dynamic path references"
+  },
+  {
+    "file": "src/catalog-lookbook.png",
+    "bytes": 2310492,
+    "sha256": "13e6b83cede63649f96568e2ff0385886ccca49d6cd6c47e09c025906ed1ecf8",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/category-solar-shades.png",
+    "bytes": 2583771,
+    "sha256": "431d700be2141ad2f3479f16d98b1da35da8309d003cfc1f274b002928055502",
+    "reason": "No runtime imports, CSS URLs or dynamic path references"
+  },
+  {
+    "file": "src/new hero.png",
+    "bytes": 2185926,
+    "sha256": "7ca5c4bc73c16c249305ba85509f3cc9af853e5e53737c28adf0420951af8b74",
+    "reason": "No runtime imports, CSS URLs or dynamic path references"
+  },
+  {
+    "file": "src/new hero2.png",
+    "bytes": 2185822,
+    "sha256": "0e6291dccb9dcca73b3d879120dbe98ad20539741c2f58c418dfb68b5afee148",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/product-cellular-shades.png",
+    "bytes": 2160192,
+    "sha256": "f113263b6bd5284f137e1303c79632b16c8fc72c3e1942af5a93c0cf9a704a98",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/product-zebra-shades.png",
+    "bytes": 1876878,
+    "sha256": "cb0df62c2c678c9706082ad7a667ce49b14e77d0e0aa4fc014b3374555c804b1",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/product-triple-shades.png",
+    "bytes": 2036022,
+    "sha256": "3a60291778ede9ed437d9b9830f4040bde4f8affe25e082600bd0232037a2138",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/product-roller-shades.png",
+    "bytes": 2359033,
+    "sha256": "c9eeee2ef870f594e28dbee143ced1c80a89ce34ce582d221f36becf92161097",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/shade-finder-visual.png",
+    "bytes": 2118717,
+    "sha256": "6e0a7675f190371af63e1ddbbd3812ef170b6b662220cc7146b7bb3725ca601d",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/product-vertical-shades.png",
+    "bytes": 2043888,
+    "sha256": "596b7fdf8aa647ea02771d4f471eafc2cf0ae2625a578810675a36ba83987467",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/product-motorized-shades.png",
+    "bytes": 2084234,
+    "sha256": "4d68bfe333430e70a3408a77fd320e5791fd678e519072f06ef8f51df77e199d",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/assets/mascot-measure.png",
+    "bytes": 1462232,
+    "sha256": "1b8f07d0945ecd7a860a9a7e871cedde3f459cd491255c72e637df46429665cf",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/assets/mascot-shade.png",
+    "bytes": 1429982,
+    "sha256": "fedf67139717e4ff6d31f180a87da2b2d09803f417aa71a037da74cbee7c8095",
+    "reason": "No runtime imports, CSS URLs or dynamic path references"
+  },
+  {
+    "file": "src/assets/why-passblinds-scene.png",
+    "bytes": 2048975,
+    "sha256": "ce413c9df4602c7035793eb5303ab172f48c526350d057caced954d9c0e8d728",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/assets/hero-night-closed.png",
+    "bytes": 2319170,
+    "sha256": "68cfcb2b8a7b227ac16c20eccc9b936241028870622956d6e52b9328339f68e0",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/assets/mascot-remote.png",
+    "bytes": 1321625,
+    "sha256": "d26d90076b8a88a2787f235812958919bd419947679ec268a54c3ec71f6916b6",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "src/assets/why-passblinds-reference.png",
+    "bytes": 1595578,
+    "sha256": "6e435e93fc86b1acc5db5f2303221e9bf6e9c11adfdf1ae353e385aee75187e2",
+    "reason": "No runtime imports, CSS URLs or dynamic path references"
+  },
+  {
+    "file": "public/images/passblinds-logo-white.png",
+    "bytes": 300280,
+    "sha256": "d6da8fd066d0d29d65e2b0210f006e3cf2beb6bd25a61dfac2fd4e2f35a8f5e6",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "public/images/passblinds-logo.png",
+    "bytes": 797889,
+    "sha256": "95aaa608ab93e8fdeb2207495a9d928526f8bb3f3f932ed969e95cd9b00c8dd7",
+    "reason": "Replaced with verified WebP and responsive variants"
+  },
+  {
+    "file": "public/images/products/triple.jpg",
+    "bytes": 342202,
+    "sha256": "ba64e909a5770184aa28878d6385db81c3d5792e38fad5354d2590610c6a92b5",
+    "reason": "No runtime imports, CSS URLs or dynamic path references"
+  },
+  {
+    "file": "public/images/products/honeycomb.jpg",
+    "bytes": 819024,
+    "sha256": "2214a1861f4766bd78d8523693500c54c445b23579a2d00a70eabcfd609fb34b",
+    "reason": "No runtime imports, CSS URLs or dynamic path references"
+  },
+  {
+    "file": "public/images/products/zebra.jpg",
+    "bytes": 302117,
+    "sha256": "4504e8f84c7ec58f5dc8b7e4511d6e18753b00832fa0588a749736e4c0ad1677",
+    "reason": "No runtime imports, CSS URLs or dynamic path references"
+  },
+  {
+    "file": "public/images/products/roller.jpg",
+    "bytes": 25293,
+    "sha256": "73b052b8fa5233f8ada486dbfa2a3a6b8f6e73cfbdd51a098923eaf5053aa14e",
+    "reason": "No runtime imports, CSS URLs or dynamic path references"
+  },
+  {
+    "file": "public/images/products/wood.jpg",
+    "bytes": 738095,
+    "sha256": "51d303d09b21acf6442e84c38f6dc99ef4089cae9f86d5c648d14b15671c164d",
+    "reason": "No runtime imports, CSS URLs or dynamic path references"
+  },
+  {
+    "file": "public/images/products/lohas.jpg",
+    "bytes": 254830,
+    "sha256": "75ae1991c5a913b8d014c37bd1a710f4c385ab4f0dcf8dade33ae86367732ac4",
+    "reason": "No runtime imports, CSS URLs or dynamic path references"
+  }
+]

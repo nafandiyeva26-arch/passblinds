@@ -6,7 +6,7 @@ import tseslint from 'typescript-eslint';
 
 export default [
   {
-    ignores: ['dist']
+    ignores: ['dist/**', 'deployment/**', '.tools/**', 'server/vendor/**']
   },
   js.configs.recommended,
   ...tseslint.configs.recommended,
